@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Introduction to Value at Risk (VaR) - MegaServe</title>
+    <meta name="description"
+        content="Understand the statistical baseline for quantifying market exposure and capital requirements with Value at Risk (VaR)." />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --color-primary: hsl(172, 66%, 50%);
+            --color-secondary: hsl(45, 86%, 62%);
+            --color-foreground: hsl(0, 0%, 98%);
+            --color-background: hsl(222, 47%, 11%);
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            line-height: 1.6;
+            color: #1a1a1a;
+            background: #f8fafc;
+        }
+
+        .header {
+            background: var(--color-background);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        .back-btn {
+            background: var(--color-primary);
+            color: var(--color-background);
+            padding: 0.5rem 1.5rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .back-btn:hover {
+            background: var(--color-secondary);
+            transform: translateY(-2px);
+        }
+
+        .article-container {
+            max-width: 900px;
+            margin: 3rem auto;
+            background: white;
+            border-radius: 12px;
+            padding: 3rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .var-blog-header {
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .diff-badge {
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .diff-intermediate {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .var-blog-header h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--color-primary);
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .var-blog-meta {
+            display: flex;
+            gap: 2rem;
+            color: #64748b;
+            font-size: 0.95rem;
+        }
+
+        .var-blog-content {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: #334155;
+        }
+
+        .var-blog-content h3 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin: 2.5rem 0 1rem;
+        }
+
+        .var-blog-content h4 {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #334155;
+            margin: 2rem 0 1rem;
+        }
+
+        .var-blog-content p {
+            margin-bottom: 1.5rem;
+        }
+
+        .var-blog-content ul {
+            margin: 1rem 0 1.5rem 2rem;
+        }
+
+        .var-blog-content li {
+            margin-bottom: 0.5rem;
+        }
+
+        .formula-box {
+            background: #f1f5f9;
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin: 2rem 0;
+            border-left: 4px solid var(--color-primary);
+        }
+
+        .blog-image-wrap {
+            margin: 2rem 0;
+            text-align: center;
+        }
+
+        .blog-image-wrap img {
+            max-width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .blog-image-caption {
+            font-size: 0.9rem;
+            color: #64748b;
+            margin-top: 0.75rem;
+            font-style: normal;
+        }
+
+        .code-snippet {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 1.5rem;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            overflow-x: auto;
+            margin: 2rem 0;
+        }
+
+        .code-keyword {
+            color: #7dd3fc;
+        }
+
+        .code-string {
+            color: #86efac;
+        }
+
+        .code-func {
+            color: #fbbf24;
+        }
+
+        .code-comment {
+            color: #94a3b8;
+            font-style: normal;
+        }
+
+        .pros-cons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .pros-cons-card {
+            padding: 1.5rem;
+            border-radius: 8px;
+            border: 2px solid;
+        }
+
+        .pros-card {
+            background: #f0fdf4;
+            border-color: #22c55e;
+        }
+
+        .cons-card {
+            background: #fef2f2;
+            border-color: #ef4444;
+        }
+
+        .pros-cons-card h4 {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .pros-cons-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .pros-cons-list li {
+            margin-bottom: 0.75rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .pros-cons-list li:before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            .article-container {
+                padding: 2rem 1.5rem;
+                margin: 1.5rem;
+            }
+
+            .var-blog-header h2 {
+                font-size: 2rem;
+            }
+
+            .var-blog-meta {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .var-blog-content {
+                font-size: 1rem;
+            }
+
+            .var-blog-content h3 {
+                font-size: 1.5rem;
+            }
+
+            .var-blog-content h4 {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <a href="index.html" class="logo">MegaServe</a>
+                <a href="index.html#blog" class="back-btn">← Back to Blog</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="article-container">
+        <div class="var-blog-header">
+            <span class="diff-badge diff-intermediate">Intermediate • Portfolio & Risk Management</span>
+            <h2>Introduction to Value at Risk (VaR)</h2>
+            <div class="var-blog-meta">
+                <span>By Tsotne Kutalia</span>
+                <span>📅 Jan 17, 2025</span>
+                <span>⏱ 12 min read</span>
+            </div>
+        </div>
+
+        <div class="var-blog-content">
+            <p>Suppose you are an investor and you have a portfolio worth $1,000,000. While you are hoping your
+                investment to grow, it is possible that in reality you incur a loss instead. How large can that loss be?
+                What could be the approach to calculate the largest possible loss your portfolio may incur?</p>
+
+            <p>Furthermore, suppose that you work as a risk manager at a financial institution (e.g. bank, mutual fund
+                or pension fund) which accrues deposits from people and invests them. In order to protect the depositors
+                from excessive risk taken by the financial institution, a regulator authority demands them to report the
+                largest possible loss (i.e. the largest risk they take) once in a certain period of time. How would you
+                compute and report that greatest potential loss?</p>
+
+            <p>There is a way to tackle these problems. As you might have guessed, the best solution would be to have a
+                single, computationally simple and easy-to-understand number which would answer all of the questions
+                posed above. <strong>Value at Risk</strong> or simply <strong>VaR</strong> is a statistical measure
+                which is computed based on a prespecified confidence level (i.e. the desired probability level) and it
+                is interpreted as a threshold amount of loss which may be surpassed by actual loss incurred by a small
+                prespecified probability.</p>
+
+            <div
+                style="background: #f8fafc; padding: 1.5rem; border-radius: 8px; margin: 2rem 0; border: 1px solid #e2e8f0;">
+                <h4
+                    style="margin-top: 0; color: var(--color-primary); font-size: 1.1rem; display: flex; align-items: center; gap: 0.5rem;">
+                    <span>📝</span> Prerequisite Knowledge
+                </h4>
+                <ul style="font-size: 0.95rem; color: #555; padding-left: 1.5rem; line-height: 1.6;">
+                    <li>Understanding of <strong>Random Variables</strong>, <strong>Standard Deviation</strong>, and
+                        <strong>Normal Distribution</strong>.
+                    </li>
+                    <li>How to calculate <strong>Portfolio Variance</strong>.</li>
+                    <li>Basic <strong>Python for Trading</strong> (pandas, numpy, yfinance).</li>
+                </ul>
+            </div>
+
+            <div class="formula-box">P(L > VaR) ≤ 1 − c</div>
+
+            <div class="blog-image-wrap">
+                <img src="var_normal_dist.png" alt="Normal distribution with VaR at 95%">
+                <p class="blog-image-caption">Image 1: Normal distribution showing Value at Risk at 95% confidence level
+                </p>
+            </div>
+
+            <p>Note that here loss is taken as a positive number. Sometimes it is done the opposite way around. Negative
+                gain can also be regarded as a loss. VaR is usually computed and reported for a short period of time,
+                most likely on a daily basis.</p>
+
+            <h3>Computation of Portfolio VaR</h3>
+            <p>Suppose you have a portfolio consisting of a certain number of assets and you have already computed the
+                variance of the portfolio returns. Let us denote this quantity by σ<span
+                    style="vertical-align: sub;">p</span><sup>2</sup>. Correspondingly, the standard deviation of a
+                portfolio would also be computed and denoted by σ<span style="vertical-align: sub;">p</span>.</p>
+
+            <p>Let <em>z</em> denote the value of a standard normal random variable corresponding to a certain
+                confidence level <em>c</em> (let c = 0.95). For example, P(Z < z<span style="vertical-align: sub;">
+                    0.95</span>) = 95%. In this case, z<span style="vertical-align: sub;">0.95</span> = 1.645. Finally,
+                    the portfolio value is denoted by <em>W</em>. The simplest way to compute the VaR corresponding to
+                    <em>c</em> confidence level would be as follows:</p>
+
+            <div class="formula-box">VaR<span style="vertical-align: sub;">p</span> = z × σ<span
+                    style="vertical-align: sub;">p</span> × W</div>
+
+            <p>So, this quantity is measured in dollars and represents the largest amount that may be lost by <em>c</em>
+                probability.</p>
+
+            <h4>Example Case Study</h4>
+            <p>Given one-year monthly data of AMZN, TSLA, and AAPL within the time interval of 11/30/2023-11/29/2024, we
+                construct a portfolio allocating $400,000 into AMZN, $300,000 into TSLA, and $300,000 into AAPL. So, in
+                total, the portfolio is initially worth <strong>W = 1,000,000</strong>. We can define the weights vector
+                as <strong>w = [0.4, 0.3, 0.3]<sup>T</sup></strong>.</p>
+
+            <p>Then the returns of a given asset for a period of time <em>t</em> are computed by the formula:</p>
+            <div class="formula-box" style="font-size: 1.2rem;">R<sub>t</sub> = (P<sub>t</sub> - P<sub>t-1</sub>) /
+                P<sub>t-1</sub></div>
+
+            <p>As long as we have the returns for each asset, the portfolio return for a fixed period of time is
+                computed by:</p>
+            <div class="formula-box" style="font-size: 1.2rem;">R<sub>p</sub> = Σ w<sub>i</sub> R<sub>i</sub></div>
+
+            <div class="blog-image-wrap">
+                <img src="portfolio_metrics.png" alt="Portfolio metrics visualization">
+                <p class="blog-image-caption">Image 2: Stylized Portfolio & Risk Metrics Visualization</p>
+            </div>
+
+            <p>After computing the returns and standard deviation (σ<span style="vertical-align: sub;">p</span> ≈
+                0.2739), we compute the portfolio VaR:</p>
+
+            <div class="formula-box">VaR<span style="vertical-align: sub;">p</span> = 1.645 × 0.2739 × 1,000,000 =
+                <strong>$450,597.66</strong>
+            </div>
+
+            <p>We interpret this quantity as the largest possible loss (by 95% confidence level) that can be incurred by
+                the given portfolio. In other words, there is only 5% probability that the actual loss incurred will be
+                larger than this amount.</p>
+
+            <h3>Technical Implementation (Python)</h3>
+            <div class="code-snippet">
+                <span class="code-keyword">import</span> numpy <span class="code-keyword">as</span> np<br>
+                <span class="code-keyword">import</span> pandas <span class="code-keyword">as</span> pd<br>
+                <span class="code-keyword">import</span> yfinance <span class="code-keyword">as</span> yf<br>
+                <span class="code-keyword">from</span> scipy.stats <span class="code-keyword">import</span> norm<br><br>
+                <span class="code-comment"># Extract and compute returns</span><br>
+                df[<span class="code-string">'Rp'</span>] = (df[[<span class="code-string">'R1'</span>, <span
+                    class="code-string">'R2'</span>, <span class="code-string">'R3'</span>]] * w).sum(axis=1)<br><br>
+                <span class="code-comment"># Compute portfolio variance and standard deviation</span><br>
+                variance_p = df[<span class="code-string">'Rp'</span>].var() * <span class="code-func">252</span><br>
+                sigma_p = np.<span class="code-func">sqrt</span>(variance_p)<br><br>
+                <span class="code-comment"># Define initial portfolio value and confidence level</span><br>
+                W = <span class="code-func">1000000</span><br>
+                z = norm.<span class="code-func">ppf</span>(<span class="code-func">0.95</span>)<br><br>
+                <span class="code-comment"># Compute and report portfolio VaR</span><br>
+                VaR_p = sigma_p * z * W<br>
+                <span class="code-func">print</span>(<span class="code-string">'Portfolio VaR: \${:.2f}'</span>.<span
+                    class="code-func">format</span>(VaR_p))
+            </div>
+
+            <h3>Pros and Cons of using VaR</h3>
+            <div class="pros-cons-grid">
+                <div class="pros-cons-card pros-card">
+                    <h4><span>✅</span> Pros</h4>
+                    <ul class="pros-cons-list">
+                        <li><strong>Simplicity:</strong> Provides a single, intuitive number representing worst expected
+                            loss.</li>
+                        <li><strong>Standardised:</strong> Allows comparison across different portfolios and asset
+                            classes.</li>
+                        <li><strong>Regulatory Acceptance:</strong> Required by regulators (Basel II/III) for capital
+                            adequacy.</li>
+                        <li><strong>Risk Allocation:</strong> Useful for setting limits and monitoring exposures
+                            effectively.</li>
+                    </ul>
+                </div>
+                <div class="pros-cons-card cons-card">
+                    <h4><span>❌</span> Cons</h4>
+                    <ul class="pros-cons-list">
+                        <li><strong>Tail Blindness:</strong> No information about losses beyond the threshold ("tail
+                            risk").</li>
+                        <li><strong>Normalcy Assumption:</strong> Assumes normal distribution, failing during extreme
+                            stress.</li>
+                        <li><strong>Liquidity Risk:</strong> Does not account for assets being hard to sell quickly.
+                        </li>
+                        <li><strong>Historical Bias:</strong> Relies on past data which may not predict future black
+                            swans.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>Conclusion</h3>
+            <p>VaR is an essential benchmark for managing financial risk. While it provides a convenient and widely
+                accepted measure, it should ideally be used alongside other risk measures, such as <strong>Expected
+                    Shortfall (ES)</strong> and <strong>stress testing</strong>, to gain a more comprehensive view of
+                portfolio risk.</p>
+
+            <div style="margin-top: 2rem; border-top: 1px solid #f1f5f9; padding-top: 1rem;">
+                <p style="font-weight: 600; margin-bottom: 0.5rem; color: #444;">Continue Learning</p>
+                <ul style="font-size: 0.9rem; color: #555; padding-left: 1.25rem; line-height: 1.6;">
+                    <li>Learn how to use Excel & Python to calculate various kinds of VaR.</li>
+                    <li>Compare VaR with Expected Shortfall to improve your risk management skills.</li>
+                    <li>Explore different VaR calculation methods (Historical, Parametric, Monte Carlo).</li>
+                    <li>Discover how to optimize portfolios after measuring risk statistics.</li>
+                </ul>
+            </div>
+
+            <div
+                style="margin-top: 2rem; font-size: 0.85rem; color: #64748b; border-top: 1px solid #f1f5f9; padding-top: 1rem;">
+                <p style="font-weight: 600; margin-bottom: 0.5rem; color: #444;">Bibliography</p>
+                <ul style="list-style: none; padding: 0;">
+                    <li>[1] Hull, J. C. (2018). <em>Options, Futures, and Other Derivatives</em>. Pearson.</li>
+                    <li>[2] Jorion, P. (2007). <em>Value at Risk: The New Benchmark for Managing Financial Risk</em>.
+                        McGraw-Hill.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,3775 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MegaServe - Premier Algorithmic Trading Platform</title>
+  <meta name="description"
+    content="Accelerate wealth creation with MegaServe's AI-powered algorithmic strategies. Join 500+ traders managing ₹700Cr+ with proven automated trading solutions." />
+  <meta name="keywords"
+    content="algorithmic trading, algo trading, automated trading, AI trading, Indian stock market, NSE, options trading" />
+
+  <meta property="og:title" content="MegaServe - Premier Algorithmic Trading Platform" />
+  <meta property="og:description"
+    content="Accelerate wealth creation with MegaServe's AI-powered algorithmic strategies." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://lovable.dev/opengraph-image-p98pqg.png" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="MegaServe - Premier Algorithmic Trading Platform" />
+  <meta name="twitter:description"
+    content="Accelerate wealth creation with MegaServe's AI-powered algorithmic strategies." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400..800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@600&display=swap" rel="stylesheet">
+  <style>
+    /* ============================================
+       CSS RESET & BASE STYLES
+       ============================================ */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      /* Colors */
+      --color-primary: hsl(215, 85%, 20%);
+      --color-primary-light: hsl(215, 75%, 35%);
+      --color-primary-lighter: hsl(215, 70%, 95%);
+      --color-secondary: hsl(172, 66%, 50%);
+      --color-secondary-light: hsl(172, 66%, 65%);
+      --color-accent: hsl(32, 95%, 55%);
+      --color-background: hsl(0, 0%, 100%);
+      --color-foreground: hsl(215, 25%, 12%);
+      --color-muted: hsl(215, 20%, 95%);
+      --color-muted-foreground: hsl(215, 15%, 45%);
+      --color-border: hsl(215, 20%, 90%);
+      --color-card: hsl(0, 0%, 100%);
+
+      /* Shadows */
+      --shadow-sm: 0 2px 4px rgba(18, 45, 86, 0.05);
+      --shadow-md: 0 4px 12px rgba(18, 45, 86, 0.1);
+      --shadow-lg: 0 8px 24px rgba(18, 45, 86, 0.15);
+
+      /* Transitions */
+      --transition-base: 0.3s ease;
+      --transition-smooth: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+      color: var(--color-foreground);
+      background: var(--color-background);
+      overflow-x: hidden;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* ============================================
+       UTILITY CLASSES
+       ============================================ */
+    .container {
+      width: 100%;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    .section {
+      padding: 2rem 0;
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 800;
+      text-align: center;
+      color: var(--color-primary);
+      margin-bottom: 1rem;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      font-size: 1.125rem;
+      color: var(--color-muted-foreground);
+      max-width: 50rem;
+      margin: 0 auto 3rem;
+      line-height: 1.7;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.875rem 2rem;
+      border-radius: 0.5rem;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: all var(--transition-base);
+      border: 2px solid transparent;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--color-secondary);
+      color: var(--color-foreground);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-primary:hover {
+      background: var(--color-secondary-light);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .btn-outline {
+      border: 2px solid currentColor;
+      background: transparent;
+    }
+
+    .btn-outline:hover {
+      background: currentColor;
+      color: var(--color-background);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    /* Special outline variant for hero button */
+    .btn-outline-light {
+      color: white;
+      border-color: white;
+    }
+
+    .btn-outline-light:hover,
+    .btn-outline-light:active,
+    .btn-outline-light:focus {
+      background: white;
+      color: #000;
+    }
+
+    .card {
+      background: var(--color-card);
+      border-radius: 0.75rem;
+      padding: 1.5rem;
+      border: 1px solid var(--color-border);
+      transition: all var(--transition-base);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--color-secondary);
+    }
+
+    /* ============================================
+       HEADER & NAVIGATION
+       ============================================ */
+    .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: var(--color-primary);
+      box-shadow: var(--shadow-md);
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0;
+      position: relative;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      color: white;
+      font-size: 1.5rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: opacity var(--transition-base);
+    }
+
+    .logo:hover {
+      opacity: 0.9;
+    }
+
+    .logo-icon {
+      width: 2.5rem;
+      height: 2.5rem;
+      background: white;
+      border-radius: 0.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 1.25rem;
+      color: var(--color-foreground);
+      overflow: hidden;
+    }
+
+    @media (max-width: 768px) {
+      #algoDetail>div:first-child {
+        flex-direction: column;
+        align-items: flex-start !important;
+        gap: 0.75rem;
+      }
+    }
+
+    .logo-icon img.logo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    /* Make Terms modal behave exactly like Review modal on mobile */
+    #termsModal .modal-card {
+      width: 100%;
+      max-width: 540px;
+      max-height: 95vh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    @media (max-width: 768px) {
+      #termsModal .modal-card {
+        padding: 1.5rem;
+        border-radius: 1rem;
+        max-width: 92vw;
+        font-size: 0.95rem;
+      }
+
+      #termsModal .modal-title {
+        font-size: 1.7rem !important;
+      }
+
+      #termsModal .btn {
+        padding: 0.9rem 1.5rem !important;
+      }
+    }
+
+    @media (max-width: 480px) {
+      #termsModal .modal-card {
+        padding: 1.25rem;
+      }
+    }
+
+    /* REVIEW MODAL – PERFECT ON MOBILE & DESKTOP */
+    #reviewModal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 99999;
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.3s;
+      padding: 1rem;
+      overflow-y: auto;
+    }
+
+    #reviewModal.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    #reviewModal .modal-card {
+      background: white;
+      border-radius: 1.2rem;
+      padding: 2rem;
+      width: 100%;
+      max-width: 540px;
+      max-height: 95vh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      box-shadow: 0 25px 80px rgba(0, 0, 0, 0.3);
+      position: relative;
+    }
+
+    /* Mobile-specific adjustments */
+    @media (max-width: 768px) {
+      #reviewModal .modal-card {
+        padding: 1.5rem;
+        border-radius: 1rem;
+        max-width: 92vw;
+        font-size: 0.95rem;
+      }
+
+      #reviewModal .modal-title {
+        font-size: 1.6rem !important;
+      }
+
+      #reviewModal .stars-input .star {
+        font-size: 2.8rem !important;
+      }
+
+      #reviewModal .btn {
+        padding: 0.9rem !important;
+        font-size: 1rem !important;
+      }
+
+      #reviewModal input,
+      #reviewModal textarea {
+        padding: 0.9rem !important;
+        font-size: 0.95rem !important;
+      }
+    }
+
+    @media (max-width: 480px) {
+      #reviewModal .modal-card {
+        padding: 1.25rem;
+      }
+
+      #reviewModal .stars-input .star {
+        font-size: 2.5rem !important;
+      }
+    }
+
+    #reviewModal .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 52px;
+      height: 52px;
+      background: white;
+      border: 3px solid #eee;
+      border-radius: 50%;
+      font-size: 28px;
+      font-weight: bold;
+      color: #333;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.3s;
+    }
+
+    #reviewModal .modal-close:hover {
+      background: #e74c3c;
+      color: white;
+      transform: scale(1.1);
+    }
+
+    .stars-input {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      margin: 1rem 0;
+    }
+
+    .stars-input .star {
+      font-size: 3.6rem;
+      color: #e0e0e0;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.8);
+    }
+
+    .stars-input .star:hover {
+      transform: scale(1.3);
+      color: #ffd700 !important;
+      filter: drop-shadow(0 0 20px #ffd700);
+    }
+
+    .stars-input .star.filled {
+      color: #ffb400 !important;
+      filter: drop-shadow(0 0 25px #ffb400);
+      animation: pop 0.5s;
+    }
+
+    @keyframes pop {
+      0% {
+        transform: scale(0)
+      }
+
+      50% {
+        transform: scale(1.4)
+      }
+
+      100% {
+        transform: scale(1)
+      }
+    }
+
+    /* ✅ FIXED FOR iOS: only hide scroll, no fixed position */
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    .nav-links {
+      display: none;
+      list-style: none;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .nav-links a,
+    .nav-links button {
+      color: white;
+      font-weight: 500;
+      transition: color var(--transition-base);
+    }
+
+    .nav-links a:hover,
+    .nav-links button:hover {
+      color: var(--color-secondary);
+    }
+
+    .hamburger {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      cursor: pointer;
+      padding: 0.5rem;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 1.5rem;
+      height: 0.125rem;
+      background: white;
+      border-radius: 0.125rem;
+      transition: all var(--transition-base);
+    }
+
+    .hamburger.active span:nth-child(1) {
+      transform: rotate(45deg) translate(0.4rem, 0.4rem);
+    }
+
+    .hamburger.active span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger.active span:nth-child(3) {
+      transform: rotate(-45deg) translate(0.4rem, -0.4rem);
+    }
+
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      gap: 1rem;
+      padding: 1rem 0 1.5rem;
+      animation: slideDown 0.3s ease;
+      width: 100%;
+      order: 10;
+    }
+
+    .mobile-menu.active {
+      display: flex;
+    }
+
+    .mobile-menu button,
+    .mobile-menu a {
+      color: white;
+      text-align: left;
+      padding: 0.5rem 0;
+      font-weight: 500;
+      transition: color var(--transition-base);
+      font-size: 0.95rem;
+    }
+
+    .mobile-menu button:hover,
+    .mobile-menu a:hover {
+      color: var(--color-secondary);
+    }
+
+    @media (min-width: 768px) {
+      .nav-links {
+        display: flex;
+      }
+
+      .hamburger {
+        display: none;
+      }
+
+      .mobile-menu {
+        display: none !important;
+      }
+    }
+
+    /* ============================================
+       HERO SECTION
+       ============================================ */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      background: var(--color-primary);
+      overflow: hidden;
+      padding-top: 5rem;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 30% 50%, hsla(172, 66%, 50%, 0.15), transparent 50%);
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 70% 50%, hsla(215, 75%, 35%, 0.15), transparent 50%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      color: white;
+      padding: 3rem 0;
+      animation: fadeInUp 0.8s ease;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      color: var(--color-secondary);
+      padding: 0.5rem 1.5rem;
+      border-radius: 2rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+      margin-bottom: 2rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 6vw, 3.5rem);
+      font-weight: 900;
+      line-height: 1.2;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero p {
+      font-size: clamp(1rem, 3vw, 1.25rem);
+      opacity: 0.95;
+      max-width: 50rem;
+      margin: 0 auto 2rem;
+      line-height: 1.7;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+      margin-bottom: 3rem;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .stat-card {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 0.75rem;
+      padding: 1.5rem;
+      text-align: center;
+      transition: all var(--transition-base);
+    }
+
+    .stat-card:hover {
+      background: rgba(255, 255, 255, 0.15);
+      transform: translateY(-4px);
+    }
+
+    .stat-value {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--color-secondary);
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-label {
+      font-size: 0.875rem;
+      opacity: 0.9;
+    }
+
+    /* ============================================
+       GRID LAYOUTS
+       ============================================ */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+    }
+
+    /* ============================================
+       ABOUT SECTION
+       ============================================ */
+    .about {
+      background: var(--color-muted);
+    }
+
+    .icon-wrapper {
+      width: 4rem;
+      height: 4rem;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1rem;
+      font-size: 2rem;
+      background: var(--color-primary-lighter);
+      color: var(--color-primary);
+    }
+
+    .excellence-card {
+      background: linear-gradient(135deg, var(--color-primary-lighter), hsl(172, 55%, 95%));
+      border: 2px solid var(--color-border);
+    }
+
+    .excellence-grid {
+      display: grid;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+
+    .stat-grid .card {
+      text-align: center;
+      border: 2px solid var(--color-border);
+    }
+
+    .stat-grid .stat-value {
+      font-size: 2.5rem;
+      color: var(--color-primary);
+      font-weight: 800;
+    }
+
+    @media (min-width: 768px) {
+      .excellence-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    /* ============================================
+       FOUNDERS SECTION
+       ============================================ */
+    .founder-card {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .founder-img {
+      width: 8rem;
+      height: 8rem;
+      border-radius: 50%;
+      object-fit: cover;
+      margin: 0 auto 1rem;
+      border: 4px solid var(--color-primary-lighter);
+    }
+
+    .founder-name {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+      color: var(--color-primary);
+    }
+
+    .founder-title {
+      color: var(--color-secondary);
+      font-size: 0.875rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+    }
+
+    .founder-bio {
+      font-size: 0.875rem;
+      color: var(--color-muted-foreground);
+      margin-bottom: 1rem;
+      line-height: 1.6;
+      flex-grow: 1;
+    }
+
+    /* Founder contact button styling */
+    .founder-contact .btn-outline {
+      background: transparent;
+      color: var(--color-foreground) !important;
+      border: 2px solid var(--color-primary) !important;
+      transition: all 0.3s ease;
+      font-weight: 600;
+    }
+
+    .founder-contact .btn-outline:hover {
+      background: var(--color-primary) !important;
+      color: white !important;
+      border-color: var(--color-primary) !important;
+      transform: translateY(-2px);
+    }
+
+    .founder-contact .btn-outline:active,
+    .founder-contact .btn-outline:focus,
+    .founder-contact .contact-info.active+.btn-outline,
+    .founder-contact .btn-outline[style*="background"] {
+      background: var(--color-primary-light) !important;
+      color: white !important;
+      border-color: var(--color-primary-light) !important;
+    }
+
+    .founder-contact {
+      margin-top: auto;
+      border-top: 1px solid var(--color-border);
+      padding-top: 1rem;
+    }
+
+    .contact-info {
+      display: none;
+      margin-top: 0.75rem;
+      font-size: 0.875rem;
+      color: var(--color-muted-foreground);
+    }
+
+    .contact-info.active {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+
+    /* ============================================
+       ALGORITHMS SECTION
+       ============================================ */
+    .algos {
+      background: var(--color-muted);
+    }
+
+    .double-layer-card {
+      background: linear-gradient(135deg, var(--color-primary-lighter), hsl(172, 55%, 95%));
+      border: 2px solid var(--color-primary);
+      margin-bottom: 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .double-layer-card::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -25%;
+      width: 200px;
+      height: 200px;
+      background: var(--color-primary);
+      opacity: 0.07;
+      border-radius: 50%;
+    }
+
+    /* MOBILE ALGO FIX */
+    @media (max-width: 991px) {
+      .algo-detail {
+        display: none !important;
+      }
+    }
+
+    /* DESKTOP ALGO VIEW */
+    @media (min-width: 992px) {
+      .algo-list {
+        display: flex;
+      }
+
+      .algo-container {
+        grid-template-columns: 350px 1fr;
+      }
+
+      .accordion {
+        display: none;
+      }
+    }
+
+    .algo-list {
+      display: none;
+      flex-direction: column;
+      gap: 1rem;
+      max-height: 600px;
+      overflow-y: auto;
+    }
+
+    .algo-item {
+      padding: 1.25rem;
+      background: var(--color-card);
+      border-radius: 0.5rem;
+      border-left: 4px solid transparent;
+      cursor: pointer;
+      transition: all var(--transition-base);
+      border: 1px solid var(--color-border);
+    }
+
+    .algo-item:hover {
+      border-left-color: var(--color-primary);
+      transform: translateX(5px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .algo-item.active {
+      background: var(--color-primary);
+      color: white;
+      border-left-color: var(--color-secondary);
+    }
+
+    .algo-detail {
+      display: none;
+      background: var(--color-card);
+      border: 2px solid var(--color-border);
+      border-radius: 0.75rem;
+      padding: 2rem;
+      max-height: 600px;
+      overflow-y: auto;
+    }
+
+    .algo-detail.active {
+      display: block;
+    }
+
+    .algo-container {
+      display: grid;
+      gap: 2rem;
+    }
+
+    @media (min-width: 992px) {
+      .algo-list {
+        display: flex;
+      }
+
+      .algo-container {
+        grid-template-columns: 350px 1fr;
+      }
+
+      .accordion {
+        display: none;
+      }
+    }
+
+    .accordion-item {
+      margin-bottom: 1rem;
+      border: 2px solid var(--color-border);
+      border-radius: 0.75rem;
+      overflow: hidden;
+    }
+
+    .accordion-header {
+      background: var(--color-primary);
+      color: white;
+      padding: 1.25rem 1.5rem;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background var(--transition-base);
+    }
+
+    .accordion-header:hover {
+      background: var(--color-primary-light);
+    }
+
+    .accordion-icon {
+      width: 1.5rem;
+      height: 1.5rem;
+      transition: transform var(--transition-base);
+    }
+
+    .accordion-header.active .accordion-icon {
+      transform: rotate(180deg);
+    }
+
+    .accordion-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease;
+      background: var(--color-card);
+    }
+
+    .accordion-content.active {
+      max-height: 3000px;
+      padding: 1.5rem;
+    }
+
+    .algo-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+    }
+
+    .algo-table th,
+    .algo-table td {
+      text-align: left;
+      padding: 0.75rem;
+      border-bottom: 1px solid var(--color-border);
+      font-size: 0.9rem;
+    }
+
+    .algo-table th {
+      font-weight: 600;
+      color: var(--color-primary);
+    }
+
+    /* Custom rounded scrollbar for algo list + detail */
+    .algo-detail,
+    .algo-list {
+      scrollbar-width: thin;
+      scrollbar-color: var(--color-primary-light) var(--color-muted);
+    }
+
+    .algo-detail::-webkit-scrollbar,
+    .algo-list::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    .algo-detail::-webkit-scrollbar-track,
+    .algo-list::-webkit-scrollbar-track {
+      background: var(--color-muted);
+      border-radius: 8px;
+    }
+
+    .algo-detail::-webkit-scrollbar-thumb,
+    .algo-list::-webkit-scrollbar-thumb {
+      background: var(--color-primary-light);
+      border-radius: 8px;
+    }
+
+    .algo-detail::-webkit-scrollbar-thumb:hover,
+    .algo-list::-webkit-scrollbar-thumb:hover {
+      background: var(--color-primary);
+    }
+
+    /* ============================================
+       TESTIMONIALS SECTION
+       ============================================ */
+    .testimonial-card {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .stars {
+      display: flex;
+      gap: 0.25rem;
+      margin-bottom: 1rem;
+      color: var(--color-accent);
+      font-size: 1rem;
+    }
+
+    .testimonial-quote {
+      font-style: normal;
+      color: var(--color-muted-foreground);
+      margin-bottom: 1.5rem;
+      line-height: 1.7;
+      flex-grow: 1;
+      font-size: 0.95rem;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .author-avatar {
+      width: 3rem;
+      height: 3rem;
+      border-radius: 50%;
+      background: var(--color-primary-lighter);
+      color: var(--color-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    /* ============================================
+       FAQ SECTION
+       ============================================ */
+    .faq {
+      background: var(--color-muted);
+    }
+
+    .faq-container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    /* ============================================
+       CONTACT SECTION
+       ============================================ */
+    .contact {
+      background: var(--color-primary);
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .contact::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 70% 30%, hsla(172, 66%, 50%, 0.1), transparent 50%);
+    }
+
+    .contact .section-title,
+    .contact .section-subtitle {
+      color: white;
+    }
+
+    .contact-form {
+      max-width: 600px;
+      margin: 0 auto;
+      background: var(--color-card);
+      padding: 2.5rem;
+      border-radius: 0.75rem;
+      position: relative;
+      z-index: 10;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      color: var(--color-foreground);
+      font-weight: 600;
+      font-size: 0.875rem;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.875rem;
+      border: 2px solid var(--color-border);
+      border-radius: 0.5rem;
+      font-family: inherit;
+      font-size: 1rem;
+      transition: border-color var(--transition-base);
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--color-primary);
+    }
+
+    .form-group textarea {
+      min-height: 150px;
+      resize: vertical;
+    }
+
+    .contact-info-text {
+      text-align: center;
+      margin-top: 2rem;
+      font-size: 0.875rem;
+    }
+
+    /* ============================================
+       FOOTER
+       ============================================ */
+    .footer {
+      background: linear-gradient(to bottom, var(--color-card), #f1f5f9);
+      border-top: 2px solid var(--color-border);
+      padding: 4rem 0 2rem;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .footer.reveal {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .footer h4 {
+      font-size: 1.125rem;
+      margin-bottom: 1rem;
+      color: var(--color-primary);
+    }
+
+    .footer p {
+      font-size: 0.875rem;
+      color: var(--color-muted-foreground);
+      margin-bottom: 1rem;
+      line-height: 1.6;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 0.75rem;
+    }
+
+    .social-link {
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 50%;
+      background: var(--color-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all var(--transition-base);
+      font-weight: 600;
+    }
+
+    .social-link:hover {
+      background: var(--color-primary);
+      color: white;
+      transform: translateY(-5px) scale(1.1);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .footer-links {
+      list-style: none;
+    }
+
+    .footer-links li {
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-links a {
+      color: var(--color-muted-foreground);
+      font-size: 0.875rem;
+      transition: color var(--transition-base);
+      position: relative;
+      text-decoration: none;
+      padding: 2px 0;
+    }
+
+    .footer-links a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: 0;
+      left: 0;
+      background-color: var(--color-primary);
+      transition: width 0.3s ease;
+    }
+
+    .footer-links a:hover {
+      color: var(--color-primary);
+    }
+
+    .footer-links a:hover::after {
+      width: 100%;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid var(--color-border);
+      padding-top: 2rem;
+      text-align: center;
+      font-size: 0.875rem;
+      color: var(--color-muted-foreground);
+    }
+
+    /* ============================================
+       TOAST NOTIFICATION
+       ============================================ */
+    .toast {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      background: white;
+      border: 2px solid var(--color-secondary);
+      border-radius: 0.75rem;
+      padding: 1rem 1.5rem;
+      box-shadow: var(--shadow-lg);
+      z-index: 10000;
+      display: none;
+      min-width: 300px;
+      animation: slideInRight 0.3s ease;
+    }
+
+    .toast.show {
+      display: block;
+    }
+
+    .toast-title {
+      font-weight: 700;
+      color: var(--color-primary);
+      margin-bottom: 0.25rem;
+    }
+
+    .toast-description {
+      font-size: 0.875rem;
+      color: var(--color-muted-foreground);
+    }
+
+    /* ============================================
+       SUBSCRIBE / TERMS / REVIEW MODALS
+       ============================================ */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-card {
+      background: var(--color-card);
+      border-radius: 0.75rem;
+      padding: 2rem;
+      max-width: 420px;
+      width: 100%;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--color-border);
+      position: relative;
+      animation: fadeInUp 0.25s ease;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 0.75rem;
+      right: 0.75rem;
+      width: 2rem;
+      height: 2rem;
+      border-radius: 999px;
+      border: none;
+      background: var(--color-muted);
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+
+    .modal-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: var(--color-primary);
+    }
+
+    .modal-subtitle {
+      font-size: 0.9rem;
+      color: var(--color-muted-foreground);
+      margin-bottom: 1.5rem;
+    }
+
+    .modal-card .form-group {
+      margin-bottom: 1rem;
+    }
+
+    /* ============================================
+       ANIMATIONS
+       ============================================ */
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes slideInRight {
+      from {
+        opacity: 0;
+        transform: translateX(100px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    /* ============================================
+       RESPONSIVE DESIGN
+       ============================================ */
+    @media (max-width: 768px) {
+      .container {
+        padding: 0 1.25rem;
+      }
+
+      .nav {
+        padding: 0.75rem 0;
+      }
+
+      .section {
+        padding: 3.5rem 0;
+      }
+
+      .section-title {
+        font-size: 1.7rem;
+      }
+
+      .section-subtitle {
+        font-size: 0.95rem;
+        margin-bottom: 2.25rem;
+      }
+
+      .hero {
+        min-height: auto;
+        padding: 5rem 0 3.5rem;
+      }
+
+      .hero-content {
+        padding: 2rem 0;
+      }
+
+      .hero-badge {
+        font-size: 0.8rem;
+        padding: 0.4rem 1.1rem;
+      }
+
+      .hero h1 {
+        font-size: 1.9rem;
+      }
+
+      .hero p {
+        font-size: 0.95rem;
+      }
+
+      .hero-stats {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+      }
+
+      .stat-card {
+        padding: 1.1rem;
+      }
+
+      .stat-value {
+        font-size: 2rem;
+      }
+
+      .grid-2,
+      .grid-3,
+      .grid-4 {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+
+      .stat-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+      }
+
+      .founder-card {
+        padding: 1.5rem;
+      }
+
+      .double-layer-card {
+        padding: 1.75rem !important;
+      }
+
+      .algo-table th,
+      .algo-table td {
+        font-size: 0.8rem;
+        padding: 0.55rem 0.25rem;
+      }
+
+      .contact-form {
+        padding: 1.75rem;
+      }
+
+      .testimonial-quote {
+        font-size: 0.9rem;
+      }
+
+      .modal-card {
+        margin: 0 1rem;
+        padding: 1.75rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 0 1rem;
+      }
+
+      .section {
+        padding: 3rem 0;
+      }
+
+      .btn {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .hero-buttons {
+        flex-direction: column;
+        width: 100%;
+      }
+
+      .hero h1 {
+        font-size: 1.7rem;
+      }
+
+      .hero p {
+        font-size: 0.9rem;
+      }
+
+      .stat-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-form {
+        padding: 1.5rem;
+      }
+
+      .toast {
+        left: 1rem;
+        right: 1rem;
+        bottom: 1rem;
+        min-width: auto;
+      }
+    }
+
+    .main-algo-card {
+      background: var(--color-card);
+      border-radius: 1rem;
+      border: 2px solid var(--color-border);
+      box-shadow: var(--shadow-lg);
+      padding: 2.5rem;
+      margin: 2rem auto;
+      max-width: 95%;
+    }
+
+    .algo-list {
+      background: transparent;
+      box-shadow: none;
+      border: none;
+    }
+
+    .algo-container {
+      display: grid;
+      grid-template-columns: 350px 1fr;
+      gap: 3rem;
+    }
+
+    /* ============================================
+       PRINT STYLES
+       ============================================ */
+    @media print {
+
+      .header,
+      .hamburger,
+      .contact,
+      .footer {
+        display: none;
+      }
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    /* CARD */
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 1.5rem;
+      text-align: center;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, .08);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, .15);
+    }
+
+    /* IMAGE */
+    .founder-img {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 1rem;
+    }
+
+    /* NAME + TITLE */
+    .founder-name {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+
+    .founder-title {
+      font-size: 0.85rem;
+      color: #64748b;
+      margin-bottom: 0.75rem;
+    }
+
+    /* LINKEDIN */
+    .linkedin-icon {
+      display: inline-block;
+      margin-bottom: 0.75rem;
+    }
+
+    /* HIGHLIGHTS */
+    .highlights {
+      text-align: left;
+      font-size: 0.85rem;
+      margin-bottom: 1rem;
+    }
+
+    .highlights p {
+      margin: 0.25rem 0;
+    }
+
+    /* CONTACT */
+    .btn-contact {
+      width: 100%;
+      padding: 0.5rem;
+      border-radius: 8px;
+      border: 1px solid #0f172a;
+      background: #fff;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .btn-contact:hover {
+      background: #0f172a;
+      color: #fff;
+    }
+
+    .contact-info {
+      display: none;
+      margin-top: .75rem;
+      font-size: .85rem;
+    }
+
+    .contact-info p {
+      margin: 0;
+    }
+
+    /* MOBILE */
+    @media(max-width:600px) {
+      .founder-img {
+        width: 100px;
+        height: 100px;
+      }
+    }
+
+    .title {
+      font-family: 'Marcellus', sans-serif;
+      font-weight: 600;
+      letter-spacing: 1px;
+      /* Optional: Ensure it is not italicized if it was inheriting it elsewhere */
+      font-style: normal;
+    }
+
+    /* BLOG REDESIGN STYLES */
+    .blog-redesign {
+      background-color: #f8fafc;
+      color: var(--color-foreground);
+    }
+
+    .intro-box {
+      background: #fff;
+      color: #1a1a1a;
+      padding: 2rem;
+      border-radius: 12px;
+      margin-bottom: 3rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+      border: 1px solid #e2e8f0;
+    }
+
+    .intro-box h2 {
+      font-size: 2.25rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+    }
+
+    .section-prefix {
+      display: inline-block;
+      width: 5px;
+      height: 1.8rem;
+      background-color: #a3cc39;
+      /* Lime green from image */
+      margin-right: 0.75rem;
+      border-radius: 2px;
+    }
+
+    .intro-box p {
+      color: #555;
+      font-size: 1.1rem;
+      max-width: 800px;
+      line-height: 1.6;
+    }
+
+    .sub-heading-wrap {
+      margin-bottom: 2rem;
+      display: flex;
+      align-items: center;
+    }
+
+    .sub-heading-wrap h3 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--color-primary);
+    }
+
+    .blog-card-new {
+      background: #fff;
+      border-radius: 8px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 280px;
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: all 0.3s ease;
+    }
+
+    .blog-card-new:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+    }
+
+    .blog-card-new h4 {
+      color: #1a1a1a;
+      font-size: 1.4rem;
+      line-height: 1.3;
+      margin-bottom: 1rem;
+      font-weight: 700;
+    }
+
+    .blog-card-new .card-desc {
+      color: #666;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+      flex-grow: 1;
+    }
+
+    .blog-card-footer {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      color: #888;
+      font-size: 0.85rem;
+      border-top: 1px solid #eee;
+      padding-top: 1.25rem;
+    }
+
+    .footer-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .grid-2-new {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2rem;
+      max-width: 100%;
+    }
+
+    @media (max-width: 768px) {
+      .grid-2-new {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .intro-box {
+        padding: 2rem;
+      }
+    }
+
+    .card-tag {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: #a3cc39;
+      color: #1a1a1a;
+      padding: 0.2rem 0.6rem;
+      font-size: 0.7rem;
+      font-weight: 800;
+      border-radius: 4px;
+      letter-spacing: 0.5px;
+    }
+
+    /* VaR BLOG SPECIFIC STYLES */
+    .var-blog-container {
+      background: #fff;
+      color: #1a1a1a;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+    }
+
+    .var-blog-header {
+      padding: 3rem 1.5rem;
+      background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+      border-bottom: 2px solid #e2e8f0;
+      text-align: center;
+    }
+
+    .var-blog-header h2 {
+      font-size: 2.8rem;
+      font-weight: 800;
+      color: var(--color-primary);
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+
+    .var-blog-meta {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      color: #64748b;
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-top: 1.5rem;
+    }
+
+    .var-blog-content {
+      padding: 0;
+      /* Padding handled by modal or container */
+      max-width: 100%;
+      line-height: 1.8;
+      font-size: 1.1rem;
+    }
+
+    .insight-preview-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: 1px solid #e2e8f0;
+      position: relative;
+      text-align: left;
+    }
+
+    .insight-preview-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+      border-color: var(--color-primary);
+    }
+
+    .insight-preview-card .arrow {
+      font-size: 1.5rem;
+      color: var(--color-primary);
+      transition: transform 0.3s ease;
+    }
+
+    .insight-preview-card:hover .arrow {
+      transform: translateX(5px);
+    }
+
+    .insight-icon-box {
+      flex: 0 0 100px;
+      height: 100px;
+      background: #f8fafc;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      border: 1px solid #e2e8f0;
+    }
+
+    .insight-meta-wrap {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .insight-footer-meta {
+      margin-top: 1rem;
+      display: flex;
+      gap: 1.5rem;
+      font-size: 0.85rem;
+      color: #94a3b8;
+      font-weight: 600;
+    }
+
+    @media (max-width: 768px) {
+      .blog-redesign {
+        padding: 2.5rem 0;
+      }
+
+      .intro-box {
+        padding: 2rem 1.5rem;
+        margin-bottom: 2rem;
+      }
+
+      .intro-box h2 {
+        font-size: 1.75rem;
+      }
+
+      .insight-preview-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.5rem;
+        padding: 1.5rem;
+      }
+
+      .insight-icon-box {
+        flex: 0 0 70px;
+        height: 70px;
+        font-size: 1.8rem;
+      }
+
+      .insight-preview-card h3 {
+        font-size: 1.3rem;
+      }
+
+      .insight-preview-card .arrow {
+        display: none;
+      }
+
+      .insight-footer-meta {
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .insight-preview-card {
+        flex-direction: column;
+        text-align: center;
+        gap: 1.5rem;
+      }
+
+      .insight-preview-card .arrow {
+        display: none;
+      }
+    }
+
+    .var-blog-content p {
+      margin-bottom: 1.5rem;
+      color: #334155;
+    }
+
+    .var-blog-content h3 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--color-primary);
+      margin: 2.5rem 0 1.25rem;
+    }
+
+    .var-blog-content h4 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--color-primary-light);
+      margin: 2rem 0 1rem;
+    }
+
+    .formula-box {
+      background: #f1f5f9;
+      padding: 2rem;
+      border-radius: 8px;
+      text-align: center;
+      margin: 2rem 0;
+      font-family: 'Cambria', 'Georgia', serif;
+      font-size: 1.4rem;
+      color: #1e293b;
+      border-left: 4px solid var(--color-secondary);
+    }
+
+    .formula-box .sub {
+      font-size: 0.8rem;
+      vertical-align: sub;
+    }
+
+    .blog-image-wrap {
+      margin: 3rem 0;
+      text-align: center;
+    }
+
+    .blog-image-wrap img {
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      max-width: 100%;
+    }
+
+    .blog-image-caption {
+      margin-top: 1rem;
+      font-size: 0.9rem;
+      color: #64748b;
+      font-style: normal;
+    }
+
+    .pros-cons-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin: 3rem 0;
+    }
+
+    .pros-cons-card {
+      padding: 2rem;
+      border-radius: 12px;
+    }
+
+    .pros-card {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+    }
+
+    .cons-card {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+    }
+
+    .pros-cons-card h4 {
+      margin-top: 0 !important;
+      font-size: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .pros-cons-list {
+      list-style: none;
+      padding: 0;
+      margin: 1rem 0 0;
+    }
+
+    .pros-cons-list li {
+      margin-bottom: 1rem;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      padding-left: 1.5rem;
+      position: relative;
+    }
+
+    .pros-cons-list li::before {
+      content: '•';
+      position: absolute;
+      left: 0;
+      font-weight: bold;
+    }
+
+    .pros-card .pros-cons-list li::before {
+      color: #16a34a;
+    }
+
+    .cons-card .pros-cons-list li::before {
+      color: #dc2626;
+    }
+
+    .code-snippet {
+      background: #1e293b;
+      color: #e2e8f0;
+      padding: 2rem;
+      border-radius: 8px;
+      font-family: 'Fira Code', 'Courier New', monospace;
+      font-size: 0.95rem;
+      overflow-x: auto;
+      margin: 2.5rem 0;
+      border: 1px solid #334155;
+    }
+
+    .code-comment {
+      color: #94a3b8;
+    }
+
+    .code-keyword {
+      color: #f472b6;
+    }
+
+    .code-string {
+      color: #4ade80;
+    }
+
+    .code-func {
+      color: #60a5fa;
+    }
+
+    .download-section {
+      background: var(--color-primary-lighter);
+      padding: 2.5rem;
+      border-radius: 12px;
+      margin-top: 4rem;
+      text-align: center;
+    }
+
+    .download-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+
+    @media (max-width: 768px) {
+      .var-blog-header {
+        padding: 2.5rem 1.5rem;
+      }
+
+      .var-blog-header h2 {
+        font-size: 2rem;
+      }
+
+      .var-blog-content {
+        padding: 2.5rem 1.5rem;
+      }
+
+      .pros-cons-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .download-buttons {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="header">
+    <nav class="container">
+      <div class="nav">
+        <div class="logo" onclick="scrollToSection('home')">
+          <div class="logo-icon">
+            <img src="logo.jpeg" alt="logo" class="logo-img">
+          </div>
+          <p class="title">MegaServe</p>
+        </div>
+
+        <ul class="nav-links">
+          <li><a href="#home" onclick="scrollToSection('home'); return false;">Home</a></li>
+          <li><a href="#about" onclick="scrollToSection('about'); return false;">About</a></li>
+          <li><a href="#algorithms" onclick="scrollToSection('algorithms'); return false;">Algorithms</a></li>
+          <li><a href="#blog" onclick="scrollToSection('blog'); return false;">Blog</a></li>
+          <li><a href="#contact" onclick="scrollToSection('contact'); return false;">Contact</a></li>
+          <li><button class="btn btn-primary" onclick="scrollToSection('contact')">Get Started</button></li>
+        </ul>
+
+        <div class="hamburger" id="hamburger" onclick="toggleMobileMenu()">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+
+      <div class="mobile-menu" id="mobileMenu">
+        <button onclick="scrollToSection('home')">Home</button>
+        <button onclick="scrollToSection('about')">About</button>
+        <button onclick="scrollToSection('algorithms')">Algorithms</button>
+        <button onclick="scrollToSection('blog')">Blog</button>
+        <button onclick="scrollToSection('contact')">Contact</button>
+        <button class="btn btn-primary" onclick="scrollToSection('contact')">Get Started</button>
+      </div>
+    </nav>
+  </header>
+
+  <section id="home" class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span>📈</span>
+          <span>400+ Active Users</span>
+        </div>
+
+        <h1>Accelerate wealth creation with AI-Powered Algorithms</h1>
+
+        <p>Leverage cutting-edge algorithmic strategies to generate alpha & maximize ROI</p>
+
+        <div class="hero-buttons">
+          <button class="btn btn-primary" onclick="scrollToSection('algorithms')">
+            Explore Strategies →
+          </button>
+          <button class="btn btn-outline btn-outline-light" onclick="scrollToSection('contact')">
+            Schedule Demo
+          </button>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-card">
+            <div class="stat-value">₹700Cr+</div>
+            <div class="stat-label">Assets Managed</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">1 Lakh+</div>
+            <div class="stat-label">Lots Traded Daily</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">Audited</div>
+            <div class="stat-label">Proven track record for 3+ years</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="section about">
+    <div class="container">
+      <h2 class="section-title">About MegaServe</h2>
+      <p class="section-subtitle">
+        MegaServe is a leading provider of advanced algorithmic trading solutions. We specialize in leveraging
+        cutting-edge AI and machine learning to create highly sophisticated, automated trading strategies.
+      </p>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="icon-wrapper">🎯</div>
+          <h3 style="text-align: center; margin-bottom: 0.75rem;">Our Mission</h3>
+          <p style="text-align: center; color: var(--color-muted-foreground);">
+            Democratize algorithmic trading by making sophisticated AI-powered strategies accessible to every trader.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="icon-wrapper">👥</div>
+          <h3 style="text-align: center; margin-bottom: 0.75rem;">Expert Team</h3>
+          <p style="text-align: center; color: var(--color-muted-foreground);">
+            Founded by IIT-IIM alumni with 10+ years experience & expertise in tech/AI, quantitative finance, and
+            capital markets.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="icon-wrapper">🏆</div>
+          <h3 style="text-align: center; margin-bottom: 0.75rem;">Proven Results</h3>
+          <p style="text-align: center; color: var(--color-muted-foreground);">
+            Audited track record of consistent performance across market conditions.
+          </p>
+        </div>
+      </div>
+
+      <div class="card excellence-card" style="margin-top: 3rem;">
+        <div class="excellence-grid">
+          <div>
+            <h3 style="font-size: 2rem; margin-bottom: 1rem; color: var(--color-primary);">
+              Algo Trading Excellence
+            </h3>
+            <p style="color: var(--color-muted-foreground); margin-bottom: 1rem; line-height: 1.7;">
+              MegaServe specializes in advanced algorithmic trading solutions that leverage cutting-edge AI and machine
+              learning to optimize trades, minimize risks, and maximize returns.
+            </p>
+            <p style="color: var(--color-muted-foreground); line-height: 1.7;">
+              We combine institutional-grade infrastructure with user-friendly interfaces, ensuring that both novice and
+              experienced traders can harness the power of automated trading strategies.
+            </p>
+          </div>
+
+          <div class="stat-grid">
+            <div class="card">
+              <div class="stat-value">1,000+</div>
+              <div style="font-size: 0.875rem; color: var(--color-muted-foreground);">Trading Strategies</div>
+            </div>
+            <div class="card">
+              <div class="stat-value">10L+</div>
+              <div style="font-size: 0.875rem; color: var(--color-muted-foreground);">Trading ideas & combinations
+                tested</div>
+            </div>
+            <div class="card">
+              <div class="stat-value">7+</div>
+              <div style="font-size: 0.875rem; color: var(--color-muted-foreground);">Live Algorithms</div>
+            </div>
+            <div class="card">
+              <div class="stat-value">5+</div>
+              <div style="font-size: 0.875rem; color: var(--color-muted-foreground);">Years of Algo Trading Experience
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">Founders & Visionaries</h2>
+      <p class="section-subtitle">
+        Industry veterans with a shared vision to revolutionize algorithmic trading in India.
+      </p>
+
+      <div class="grid-4">
+        <div class="grid-4">
+
+          <!-- Govinda Bhadada -->
+          <div class="card">
+            <img src="GOVINDA BHADADA.PNG" alt="Govinda Bhadada" class="founder-img">
+            <h3 class="founder-name">Govinda Bhadada, CFA</h3>
+            <p class="founder-title">Co-Founder</p>
+            <a href="https://www.linkedin.com/in/govindabhadada/" target="_blank" class="linkedin-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="#0A66C2" xmlns="http://www.w3.org/2000/svg"
+                style="margin-left:6px;">
+                <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 
+              2.761 2.239 5 5 5h14c2.761 0 5-2.239 
+              5-5v-14c0-2.761-2.239-5-5-5zm-11 
+              19h-3v-10h3v10zm-1.5-11.268c-.966 
+              0-1.75-.79-1.75-1.764s.784-1.764 
+              1.75-1.764 1.75.79 1.75 
+              1.764-.784 1.764-1.75 
+              1.764zm13.5 11.268h-3v-5.604c0-1.337-.027-3.058-1.865-3.058-1.867 
+              0-2.154 1.46-2.154 2.966v5.696h-3v-10h2.881v1.367h.041c.401-.761 
+              1.379-1.562 2.837-1.562 3.034 0 3.594 2.001 
+              3.594 4.604v5.591z" />
+              </svg>
+            </a>
+
+            <div class="highlights">
+              <p>✔ IIM Indore (MBA)</p>
+              <p>✔ CFA Charterholder</p>
+              <p>✔ Research & Development Leadership</p>
+            </div>
+            <button class="btn-contact" onclick="toggleContact(this)">Contact</button>
+            <div class="contact-info">
+              <p>govinda@megaserve.tech</p>
+              <p>+91 88399 16200</p>
+            </div>
+          </div>
+
+          <!-- Parmmeshvar Sharma -->
+          <div class="card">
+            <img src="PARMESHWAR SHARMA.PNG" alt="Parmmeshvar Sharma" class="founder-img">
+            <h3 class="founder-name">Parmmeshvar Sharma</h3>
+            <p class="founder-title">Co-Founder</p>
+            <a href="https://www.linkedin.com/in/parmmeshvar-sharma-aa06949b/" target="_blank" class="linkedin-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="#0A66C2" xmlns="http://www.w3.org/2000/svg"
+                style="margin-left:6px;">
+                <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 
+              2.761 2.239 5 5 5h14c2.761 0 5-2.239 
+              5-5v-14c0-2.761-2.239-5-5-5zm-11 
+              19h-3v-10h3v10zm-1.5-11.268c-.966 
+              0-1.75-.79-1.75-1.764s.784-1.764 
+              1.75-1.764 1.75.79 1.75 
+              1.764-.784 1.764-1.75 
+              1.764zm13.5 11.268h-3v-5.604c0-1.337-.027-3.058-1.865-3.058-1.867 
+              0-2.154 1.46-2.154 2.966v5.696h-3v-10h2.881v1.367h.041c.401-.761 
+              1.379-1.562 2.837-1.562 3.034 0 3.594 2.001 
+              3.594 4.604v5.591z" />
+              </svg> </a>
+
+            <div class="highlights">
+              <p>✔ 20+ Years of Market Excellence</p>
+              <p>✔ 1,000+ prop-trading desk experience</p>
+              <p>✔ Growth Leadership </p>
+            </div>
+            <button class="btn-contact" onclick="toggleContact(this)">Contact</button>
+            <div class="contact-info">
+              <p><a href="mailto:parmeshvar@megaserve.tech">parmeshvar@megaserve.tech</a></p>
+              <p><a href="tel:+919876543213">+91 98765 43213</a></p>
+            </div>
+          </div>
+
+          <!-- Rohit Dangayach -->
+          <div class="card">
+            <img src="ROHIT DANGAYACH.PNG" alt="Rohit Dangayach" class="founder-img">
+            <h3 class="founder-name">Rohit Dangayach</h3>
+            <p class="founder-title">Co-Founder</p>
+            <a href="https://www.linkedin.com/in/rohit-dangayach/" target="_blank" class="linkedin-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="#0A66C2" xmlns="http://www.w3.org/2000/svg"
+                style="margin-left:6px;">
+                <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 
+              2.761 2.239 5 5 5h14c2.761 0 5-2.239 
+              5-5v-14c0-2.761-2.239-5-5-5zm-11 
+              19h-3v-10h3v10zm-1.5-11.268c-.966 
+              0-1.75-.79-1.75-1.764s.784-1.764 
+              1.75-1.764 1.75.79 1.75 
+              1.764-.784 1.764-1.75 
+              1.764zm13.5 11.268h-3v-5.604c0-1.337-.027-3.058-1.865-3.058-1.867 
+              0-2.154 1.46-2.154 2.966v5.696h-3v-10h2.881v1.367h.041c.401-.761 
+              1.379-1.562 2.837-1.562 3.034 0 3.594 2.001 
+              3.594 4.604v5.591z" />
+              </svg> </a>
+            <div class="highlights">
+              <p>✔ IIT Roorkee (B.Tech)</p>
+              <p>✔ IIM Bangalore (MBA)</p>
+              <p>✔ Clients & Tech Leadership</p>
+            </div>
+            <button class="btn-contact" onclick="toggleContact(this)">Contact</button>
+            <div class="contact-info">
+              <p><a href="mailto:rohit@megaserve.tech">rohit@megaserve.tech</a></p>
+              <p><a href="tel:+917597782333">+91 75977 82333</a></p>
+            </div>
+          </div>
+
+          <!-- Vivek Thebaria -->
+          <div class="card">
+            <img src="VIVEK THEBARIA.PNG" alt="Vivek Theberia" class="founder-img">
+            <h3 class="founder-name">Vivek Thebaria</h3>
+            <p class="founder-title">Co-Founder</p>
+            <a href="https://www.linkedin.com/in/vivekthebaria/" target="_blank" class="linkedin-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="#0A66C2" xmlns="http://www.w3.org/2000/svg"
+                style="margin-left:6px;">
+                <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 
+              2.761 2.239 5 5 5h14c2.761 0 5-2.239 
+              5-5v-14c0-2.761-2.239-5-5-5zm-11 
+              19h-3v-10h3v10zm-1.5-11.268c-.966 
+              0-1.75-.79-1.75-1.764s.784-1.764 
+              1.75-1.764 1.75.79 1.75 
+              1.764-.784 1.764-1.75 
+              1.764zm13.5 11.268h-3v-5.604c0-1.337-.027-3.058-1.865-3.058-1.867 
+              0-2.154 1.46-2.154 2.966v5.696h-3v-10h2.881v1.367h.041c.401-.761 
+              1.379-1.562 2.837-1.562 3.034 0 3.594 2.001 
+              3.594 4.604v5.591z" />
+              </svg> </a>
+            <div class="highlights">
+              <p>✔ IIM Indore (MBA)</p>
+              <p>✔ Quant Strategy & Trading Systems</p>
+              <p>✔ Operations Leadership & Tech Excellence</p>
+            </div>
+            <button class="btn-contact" onclick="toggleContact(this)">Contact</button>
+            <div class="contact-info">
+              <p><a href="mailto:vivekt@megaserve.tech">vivekt@megaserve.tech</a></p>
+              <p><a href="tel:+918861166874">+91 88611 66874</a></p>
+            </div>
+          </div>
+
+        </div>
+
+
+  </section>
+
+  <section id="algorithms" class="section algos">
+    <div class="container">
+      <h2 class="section-title">Our Trading Algorithms</h2>
+      <p class="section-subtitle">
+        Professionally designed, rigorously tested and live-deployed strategies tailored for Indian markets.
+      </p>
+
+      <div class="card double-layer-card" style="padding: 2.5rem; position: relative;">
+        <h3 style="font-size: 2rem; font-weight: 800; color: var(--color-primary); margin-bottom: 0.75rem;">
+          DOUBLE LAYERING – COMPOUND YOUR WEALTH
+        </h3>
+        <p style="font-weight: 600; color: var(--color-muted-foreground); margin-bottom: 1.5rem;">
+          <strong style="color: var(--color-primary);">No Guarantee of any sort for returns!</strong>
+        </p>
+
+        <div class="grid-2" style="margin-bottom: 2rem;">
+          <div class="card" style="border: 2px solid var(--color-primary);">
+            <h4 style="color: var(--color-primary); margin-bottom: 0.75rem;">LAYER 1: Your Existing Portfolio</h4>
+            <ul style="list-style: none; padding: 0; color: var(--color-muted-foreground); line-height: 1.8;">
+              <li>• Mutual Funds, stocks, SGBs, Silverbees, etc.</li>
+              <li>• Long term historical returns <strong>11–15% p.a.</strong></li>
+              <li>• <strong>Pledge</strong> → Unlock <strong>70–90% Interest-Free Margin</strong></li>
+            </ul>
+          </div>
+
+          <div class="card" style="border: 2px solid var(--color-secondary);">
+            <h4 style="color: var(--color-secondary); margin-bottom: 0.75rem;">LAYER 2: MegaServe Boost - Intraday Algo
+              Trading</h4>
+            <ul style="list-style: none; padding: 0; color: var(--color-muted-foreground); line-height: 1.8;">
+              <li>• Automated non-directional, arbitrage & directional strategies</li>
+              <li>• Entry & Exit within the day → <strong>Zero overnight risk</strong></li>
+              <li>• Always hedged completely</li>
+            </ul>
+          </div>
+        </div>
+
+        <div style="background: var(--color-card); padding: 1.75rem; border-radius: 0.75rem; margin-bottom: 1.5rem;">
+          <h4 style="margin-bottom: 1rem; color: var(--color-primary); font-weight: 700;">
+            10-Year Compounding Simulation (₹1 Cr Start)
+          </h4>
+          <table class="algo-table">
+            <thead>
+              <tr>
+                <th>Scenario</th>
+                <th style="text-align: right;">Final Value</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>12% CAGR = Only MF @12% CAGR</td>
+                <td style="text-align: right;">₹3.11 Cr</td>
+              </tr>
+              <tr>
+                <td>22% CAGR = MF @12% CAGR + Algo @10% CAGR</td>
+                <td style="text-align: right; color: var(--color-primary); font-weight: 700;">₹7.30 Cr</td>
+              </tr>
+              <tr>
+                <td>24% CAGR = MF @12% CAGR + Algo @12% CAGR</td>
+                <td style="text-align: right; color: var(--color-primary); font-weight: 700;">₹8.59 Cr</td>
+              </tr>
+              <tr>
+                <td>26% CAGR = MF @12% CAGR + Algo @14% CAGR</td>
+                <td style="text-align: right; color: var(--color-primary); font-weight: 700;">₹10.09 Cr</td>
+              </tr>
+            </tbody>
+          </table>
+          <p style="font-size: 0.8rem; color: var(--color-muted-foreground); margin-top: 0.75rem;">
+            90:10 MF:Cash margin for intraday algos & 50:40:10 MF:SGB+Gilt:Cash margin for overnight algos • Algo
+            returns taxed at your slab
+          </p>
+        </div>
+
+        <div style="
+          background: rgba(231, 76, 60, 0.08);
+          border-left: 4px solid #e74c3c;
+          padding: 0.75rem 1rem;
+          margin-top: 1.5rem;
+          border-radius: 6px;
+          font-size: 0.99rem;
+          line-height: 1.5;
+          color: #c0392b;
+        ">
+          ⚠ <strong>Options trading involves substantial risk & historical returns do not guarantee future
+            returns.</strong>
+        </div>
+      </div>
+
+      <div class="main-algo-card">
+        <h3 style="margin-bottom:1.5rem; font-weight:700; color:var(--color-primary);">Algorithm Suite</h3>
+        <div class="algo-container">
+          <div class="algo-list" id="algoList"></div>
+          <div class="algo-detail" id="algoDetail"></div>
+        </div>
+      </div>
+
+      <div class="accordion" id="algoAccordion"></div>
+    </div>
+  </section>
+
+  <section id="blog" class="section blog-redesign" style="border-top: 1px solid #e2e8f0;">
+    <div class="container" style="text-align: center;">
+      <div class="intro-box">
+        <div class="card-tag" style="position: static; display: inline-block; margin-bottom: 1rem;">KNOWLEDGE HUB</div>
+        <h2 style="font-family: 'Inter', sans-serif; font-weight: 800; margin-bottom: 1rem; justify-content: center;">
+          <span class="section-prefix"></span>Quantitative Blog
+        </h2>
+        <p style="max-width: 600px; margin: 0 auto; color: #64748b;">
+          Explore our latest quantitative research, risk management frameworks and technical deep-dives.
+        </p>
+      </div>
+
+      <div class="grid-2-new" style="margin-top: 3rem;">
+        <!-- Card 1: VaR -->
+        <div class="insight-preview-card" onclick="openBlogArticle(1, 'blog-var.html')">
+          <div class="insight-icon-box">
+            📊
+          </div>
+          <div style="flex: 1;">
+            <div class="insight-meta-wrap">
+              <span class="diff-badge diff-intermediate">Intermediate</span>
+              <span style="font-size: 0.85rem; color: #94a3b8; font-weight: 600;">PORTFOLIO RISK</span>
+            </div>
+            <h3 style="margin: 0; color: var(--color-primary); font-size: 1.6rem; letter-spacing: -0.02em;">Introduction
+              to Value at Risk (VaR)</h3>
+            <p style="margin: 0.5rem 0 0; font-size: 1rem; color: #64748b; line-height: 1.5;">
+              Understand the statistical baseline for quantifying market exposure and capital requirements...
+            </p>
+            <div class="insight-footer-meta">
+              <span>📅 Jan 17, 2025</span>
+              <span>⏱ 12 min read</span>
+            </div>
+          </div>
+          <div class="arrow">→</div>
+        </div>
+
+        <!-- Card 2: Risk Management -->
+        <div class="insight-preview-card" onclick="openBlogArticle(2, 'blog-risk-management.html')">
+          <div class="insight-icon-box" style="background: #fff5f5; border-color: #fed7d7;">
+            🛡️
+          </div>
+          <div style="flex: 1;">
+            <div class="insight-meta-wrap">
+              <span class="diff-badge diff-beginner" style="background: #ebf8ff; color: #2b6cb0;">Beginner</span>
+              <span style="font-size: 0.85rem; color: #94a3b8; font-weight: 600;">RISK MANAGEMENT</span>
+            </div>
+            <h3 style="margin: 0; color: var(--color-primary); font-size: 1.6rem; letter-spacing: -0.02em;">Risk
+              Management in Trading: A Complete Guide</h3>
+            <p style="margin: 0.5rem 0 0; font-size: 1rem; color: #64748b; line-height: 1.5;">
+              Discover essential techniques to protect capital and improve long-term profitability...
+            </p>
+            <div class="insight-footer-meta">
+              <span>📅 Jan 17, 2025</span>
+              <span>⏱ 8 min read</span>
+            </div>
+          </div>
+          <div class="arrow">→</div>
+        </div>
+      </div>
+
+      <p style="margin-top: 3rem; font-size: 0.9rem; color: #94a3b8; font-weight: 600;">
+        New research published monthly. <a href="#contact"
+          style="color: var(--color-primary); font-weight: 600; text-decoration: none;"
+          onclick="scrollToSection('contact'); return false;">Subscribe for updates.</a>
+      </p>
+    </div>
+  </section>
+  <section id="faq" class="section faq">
+    <div class="container">
+      <h2 class="section-title">Frequently Asked Questions</h2>
+      <p class="section-subtitle">
+        Everything you need to know about our algorithmic trading offerings.
+      </p>
+
+      <div class="faq-container">
+        <div class="accordion-item">
+          <div class="accordion-header" onclick="toggleFAQ(this)">
+            <span style="font-weight: 600;">What is the minimum capital required?</span>
+            <div class="accordion-icon">▼</div>
+          </div>
+          <div class="accordion-content">
+            <p style="color: var(--color-muted-foreground); line-height: 1.7;">
+              Higher capital allows for better diversification across multiple algorithms. Our ideal basket size is
+              ₹10cr to run all algorithms for a smooth P&L curve. We require a minimum of ₹1 crore to run a single
+              algorithm. For intraday algorithms, the minimum margin required is ₹1cr & for overnight algorithms it is
+              ₹2cr.
+            </p>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <div class="accordion-header" onclick="toggleFAQ(this)">
+            <span style="font-weight: 600;">Are the algorithms fully automated?</span>
+            <div class="accordion-icon">▼</div>
+          </div>
+          <div class="accordion-content">
+            <p style="color: var(--color-muted-foreground); line-height: 1.7;">
+              Yes, all our algorithms are fully automated. Once configured, they execute trades automatically based on
+              real-time monitoring of predefined rules, risk parameters & AI-predictions.
+            </p>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <div class="accordion-header" onclick="toggleFAQ(this)">
+            <span style="font-weight: 600;">What is the transparency on your platform?</span>
+            <div class="accordion-icon">▼</div>
+          </div>
+          <div class="accordion-content">
+            <p style="color: var(--color-muted-foreground); line-height: 1.7;">
+              You can observe trades in real-time and monitor periodic performance through P&L reports on your demat
+              account login. We have experienced that users who do not monitor make significantly better returns and
+              hence, strongly encourage tracking less than once in 3-6 months.
+            </p>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <div class="accordion-header" onclick="toggleFAQ(this)">
+            <span style="font-weight: 600;">What markets and instruments are traded?</span>
+            <div class="accordion-icon">▼</div>
+          </div>
+          <div class="accordion-content">
+            <p style="color: var(--color-muted-foreground); line-height: 1.7;">
+              We currently trade only index derivatives in NSE & BSE. Our expertise is building strategies that are
+              optimized for index options including Nifty, Sensex and Bank Nifty options.
+            </p>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <div class="accordion-header" onclick="toggleFAQ(this)">
+            <span style="font-weight: 600;">How do you manage risk?</span>
+            <div class="accordion-icon">▼</div>
+          </div>
+          <div class="accordion-content">
+            <p style="color: var(--color-muted-foreground); line-height: 1.7;">
+              We are a technology enabled risk-first firm & employ parallel, multiple layers of risk management. They
+              include real-time monitoring & predictions of predefined risk-limits in position sizing, leg stoploss,
+              strategy stoploss & user stoploss. Our infrastructure enables us to monitor these at sub-100ms latency for
+              round-trip of trade confirmations with >99.9% confidence & uptime.
+            </p>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <div class="accordion-header" onclick="toggleFAQ(this)">
+            <span style="font-weight: 600;">Can I customize the trading strategies?</span>
+            <div class="accordion-icon">▼</div>
+          </div>
+          <div class="accordion-content">
+            <p style="color: var(--color-muted-foreground); line-height: 1.7;">
+              <strong>No</strong>, we do not offer any customization of the trading strategies.<br><br>
+              Our algorithms are statistically optimised and rigorously back-tested over years of market data to deliver
+              the best possible risk-adjusted performance.
+              Any modification or customisation would compromise their edge and consistency, therefore all strategies
+              run exactly as designed.
+            </p>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <div class="accordion-header" onclick="toggleFAQ(this)">
+            <span style="font-weight: 600;">How long should I stick to expect positive returns?</span>
+            <div class="accordion-icon">▼</div>
+          </div>
+          <div class="accordion-content">
+            <p style="color: var(--color-muted-foreground); line-height: 1.7;">
+              <strong>12 months</strong>. All our algorithms are mean-reverting, and will take minimum of a year to
+              deliver results. A year enables us to take over 10,000 strategy trades which ensures results start tending
+              towards our long term averages. 12 months is the minimum mental lock-in we expect our clients to stick to.
+            </p>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <div class="accordion-header" onclick="toggleFAQ(this)">
+            <span style="font-weight: 600;">What kind of returns can I expect?</span>
+            <div class="accordion-icon">▼</div>
+          </div>
+          <div class="accordion-content">
+            <p style="color: var(--color-muted-foreground); line-height: 1.7;">
+              Disclaimer: Trading in derivatives involves substantial risk of loss, including the possibility of losing
+              more than the initial capital.
+
+              <br>
+            <p style="color: var(--color-muted-foreground); line-height: 1.7;">
+              Our <strong>live audited track record since June 2022</strong> shows annualised alpha ranging from
+              <strong>16–20% p.a.</strong> across different strategies (before taxes) in a 12 month period. This does
+              not include underlying returns, and constitute pure-alpha. <br><br>
+              <strong>Please note:</strong><br>
+              • Historical track record does not indicate or predict future results.<br>
+              • <strong>Returns can be negative</strong> in abnormal market conditions like Jane Street activity &
+              market manipulation.<br>
+              • Mental lock-in of 12 months is required to experience full cycle of mean-reverting algo returns.<br>
+              • Actual returns vary depending on broker infrastructure, market regime, algorithm deployed, capital
+              allocation, and trading costs.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="section contact">
+    <div class="container">
+      <h2 class="section-title">Get In Touch</h2>
+      <p class="section-subtitle">
+        Ready to transform your trading? Contact us for a personalized demo and consultation.
+      </p>
+
+      <form id="contactForm" class="contact-form" onsubmit="handleContactSubmit(event)">
+        <div class="form-group">
+          <label for="name">Full Name *</label>
+          <input type="text" id="name" name="name" required placeholder="Enter your name">
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email Address *</label>
+          <input type="email" id="email" name="email" required placeholder="you@example.com">
+        </div>
+
+        <div class="form-group">
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" name="phone" placeholder="+91 98765 43210">
+        </div>
+
+        <div class="form-group">
+          <label for="message">Message *</label>
+          <textarea id="message" name="message" required
+            placeholder="Tell us about your trading goals and how we can help..."></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary" id="contactSubmitBtn" style="width: 100%;">
+          Send Message
+        </button>
+      </form>
+
+      <div class="contact-info-text">
+        <p style="margin-bottom: 0.5rem; opacity: 0.9;">Or reach us directly:</p>
+        <p style="font-weight: 600;"><a href="mailto:contact@megaserve.tech">contact@megaserve.tech</a> | <a
+            href="tel:+919549888854">+91 95498 88854</a></p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="logo" style="margin-bottom: 4rem; cursor: default;">
+            <div class="logo-icon">
+              <img src="logo.jpeg" alt="">
+            </div>
+            <span class="title" style="color: var(--color-primary);">MegaServe</span>
+          </div>
+          <p>
+            India's premier algorithmic trading platform, empowering traders with AI-driven strategies.
+          </p>
+          <div class="social-links">
+            <a href="https://x.com/" class="social-link" aria-label="Twitter">𝕏</a>
+            <a href="https://www.linkedin.com/company/megaserve-technologies/" class="social-link"
+              aria-label="LinkedIn">in</a>
+          </div>
+        </div>
+
+        <div>
+          <h4>Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="#about" onclick="scrollToSection('about'); return false;">About Us</a></li>
+            <li><a href="#algorithms" onclick="scrollToSection('algorithms'); return false;">Our Algorithms</a></li>
+            <li><a href="#blog" onclick="scrollToSection('blog'); return false;">Insights</a></li>
+            <li><a href="#contact" onclick="scrollToSection('contact'); return false;">Contact</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Legal</h4>
+          <ul class="footer-links">
+            <li><a href="javascript:void(0)" onclick="openTermsModal()">Terms of Service</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Risk Disclosure</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 MegaServe. All rights reserved. Trading involves substantial risk and is not suitable for all
+          investors.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast">
+    <div class="toast-title" id="toastTitle">Message Sent!</div>
+    <div class="toast-description" id="toastDescription">We'll get back to you within 24 hours.</div>
+  </div>
+
+  <div class="modal-overlay" id="subscribeModal">
+    <div class="modal-card">
+      <button class="modal-close" type="button" onclick="closeSubscribeModal()">×</button>
+      <h3 class="modal-title">Subscribe to <span id="subscribeAlgoName"></span></h3>
+      <p class="modal-subtitle">
+        Enter your email address and we’ll reach out with the next steps for this strategy.
+      </p>
+      <div style="
+          background: rgba(231, 76, 60, 0.08);
+          border-left: 4px solid #e74c3c;
+          padding: 0.6rem 0.8rem;
+          margin-bottom: 1.25rem;
+          border-radius: 4px;
+          font-size: 0.85rem;
+          line-height: 1.4;
+          color: #c0392b;
+          text-align: left;
+        ">
+        ⚠ <strong>Options trading involves substantial risk & historical returns do not guarantee future
+          returns.</strong>
+      </div>
+      <form id="subscribeForm" onsubmit="handleSubscribe(event)">
+        <div class="form-group">
+          <label for="subscribeEmail">Email Address *</label>
+          <input type="email" id="subscribeEmail" name="subscribeEmail" required placeholder="you@example.com">
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Subscribe</button>
+      </form>
+    </div>
+  </div>
+
+
+
+
+  <div class="modal-overlay" id="articleModal">
+    <div class="modal-card" style="max-width: 1000px; width: 95%;">
+      <button class="modal-close" onclick="closeArticleModal()">×</button>
+      <div id="articleContent" style="max-height: 85vh; overflow-y: auto; padding: 1rem 2rem;">
+        <!-- Dynamic Content Here -->
+      </div>
+    </div>
+  </div>
+
+  <!-- TERMS OF SERVICE MODAL -->
+  <div class="modal-overlay" id="termsModal">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeTermsModal()">×</button>
+
+      <h3 class="modal-title"
+        style="font-size:2rem; text-align:center; margin-bottom:0.5rem; color:var(--color-primary);">
+        Terms of Service
+      </h3>
+      <p style="text-align:center; color:#666; margin-bottom:2rem; font-size:1rem;">
+        Last updated: November 2025
+      </p>
+
+      <div
+        style="max-height:65vh; overflow-y:auto; padding-right:0.5rem; line-height:1.75; font-size:0.95rem; color:#444;">
+        <p><strong>1. Acceptance of Terms</strong><br>
+          By accessing or using MegaServe's algorithmic trading platform, you agree to be bound by these Terms of
+          Service.</p>
+
+        <p><strong>2. Nature of Service</strong><br>
+          MegaServe provides fully automated algorithmic trading strategies. All trades are executed automatically
+          without manual intervention.</p>
+
+        <p><strong>3. No Guarantee of Profits</strong><br>
+          <strong>There is no guarantee of profits or returns.</strong> Past performance is not indicative of future
+          results. Trading in securities, derivatives, and options involves substantial risk of loss.
+        </p>
+
+        <p><strong>4. Risk Disclosure</strong><br>
+          • You can lose more than your initial investment<br>
+          • Options trading carries high risk and is not suitable for all investors<br>
+          • Leverage and margin trading can amplify both gains and losses<br>
+          • Market conditions can change rapidly</p>
+
+        <p><strong>5. Client Responsibilities</strong><br>
+          You are solely responsible for:<br>
+          • Maintaining sufficient margin in your trading account<br>
+          • Understanding the strategies deployed<br>
+          • Monitoring your account regularly<br>
+          • Tax obligations on profits</p>
+
+        <p><strong>6. Fees & Charges</strong><br>
+          MegaServe charges performance-based fees only on profits generated. No upfront fees are charged for strategy
+          deployment.</p>
+
+        <p><strong>7. Termination</strong><br>
+          Either party may terminate the service with 7 days written notice. All open positions will be squared off at
+          market price upon termination.</p>
+
+        <p><strong>8. Limitation of Liability</strong><br>
+          MegaServe shall not be liable for any indirect, incidental, or consequential losses. Maximum liability is
+          limited to the fees earned in the preceding 3 months.</p>
+
+        <p><strong>9. Governing Law</strong><br>
+          These terms shall be governed by the laws of India. Any disputes shall be subject to the exclusive
+          jurisdiction of courts in Jaipur, Rajasthan.</p>
+
+        <p style="margin-top:1.5rem; font-size:0.9rem; color:#888;">
+          <em>By using MegaServe, you acknowledge that you have read, understood, and agree to these Terms of Service
+            and the associated Risk Disclosure Document.</em>
+        </p>
+      </div>
+
+      <div style="text-align:center; margin-top:1.5rem;">
+        <button class="btn btn-primary" onclick="closeTermsModal()" style="padding:0.9rem 2rem;">
+          I Understand & Agree
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Algorithm Data
+    const algoData = [
+      {
+        title: 'ALGO 1',
+        subtitle: 'Balanced Option Selling: Delta Neutral & Directional',
+        description: 'Combines delta-neutral positioning with directional bias for balanced risk-reward.',
+        features: [
+          'Intraday position closure',
+          'ATM and OTM option selling',
+          'Real-time risk management',
+          'Dynamic delta hedging'
+        ],
+        stats: {
+          'Audited Alpha': '18% p.a.',
+          'Max Drawdown': '10-15%',
+          'Daily Win Rate': '~55-65%',
+          'Margin Required': '₹1cr'
+        }
+      },
+      {
+        title: 'ALGO 2',
+        subtitle: 'ITM Directional + ATM Non-Directional',
+        description: 'Hybrid approach combining ITM directional trades with ATM non-directional strategies.',
+        features: [
+          'ITM intrinsic value capture',
+          'ATM premium collection',
+          'Adaptive market regime detection',
+          'Multi-timeframe analysis'
+        ],
+        stats: {
+          'Audited Alpha': '18% p.a.',
+          'Max Drawdown': '10-15%',
+          'Daily Win Rate': '~55-65%',
+          'Margin Required': '₹1cr'
+        }
+      },
+      {
+        title: 'ALGO 7',
+        subtitle: 'Smart non-directional & directional Hybrid',
+        description: 'High-conviction trades using ITM options combined with ATM hedging for optimal risk-reward.',
+        features: [
+          'Machine learning signal generation',
+          'Smart position scaling',
+          'Dynamic hedge adjustment',
+          'Volatility regime filters'
+        ],
+        stats: {
+          'Audited Alpha': '18% p.a.',
+          'Max Drawdown': '10-15%',
+          'Daily Win Rate': '~55-65%',
+          'Margin Required': '₹1cr'
+        }
+      },
+      {
+        title: 'ALGO 8',
+        subtitle: 'Overnight 1DTE Carry with direction on 30-50% Capital',
+        description: 'Optimized overnight carry strategy using 1-day-to-expiry options with controlled capital allocation.',
+        features: [
+          '1DTE premium capture',
+          'Overnight exposure',
+          'Overnight VAR management',
+          'Lowest expiry risk'
+        ],
+        stats: {
+          'Audited Alpha': '22% p.a.',
+          'Max Drawdown': '10-15%',
+          'Expiry Win Rate': '~65-75%',
+          'Margin Required': '₹2cr'
+        }
+      },
+      {
+        title: 'ALGO 15',
+        subtitle: 'Intraday Directional Selling',
+        description: 'Consistent intraday directional option selling throughout the week with systematic risk controls.',
+        features: [
+          'Daily directional signals',
+          'Intraday-only exposure',
+          'Momentum-based entries',
+          'Trailing stop optimization'
+        ],
+        stats: {
+          'Audited Alpha': '18% p.a.',
+          'Max Drawdown': '10-15%',
+          'Daily Win Rate': '~55-65%',
+          'Margin Required': '₹1cr'
+        }
+      },
+      {
+        title: 'ALGO 19',
+        subtitle: 'Full week directional option selling',
+        description: 'Market-neutral delta hedging combined with strategic overnight carry positions.',
+        features: [
+          'Zero delta maintenance',
+          'Gamma scalping opportunities',
+          'Overnight premium optimization',
+          'Volatility arbitrage'
+        ],
+        stats: {
+          'Audited Alpha': '22% p.a.',
+          'Max Drawdown': '10-15%',
+          'Expiry Win Rate': '~65-75%',
+          'Margin Required': '₹2cr'
+        }
+      },
+      {
+        title: 'ALGO 102',
+        subtitle: 'Premium Decay Focused ATM+OTM Selling',
+        description: 'Optimizes theta decay by strategically selling ATM and OTM options with high time value.',
+        features: [
+          'Premium decay optimization',
+          'Volatility-based strike selection',
+          'Automated profit booking',
+          'Risk-adjusted position sizing'
+        ],
+        stats: {
+          'Audited Alpha': '14% p.a.',
+          'Max Drawdown': '8-10%',
+          'Daily Win Rate': '~55-65%',
+          'Margin Required': '₹1cr'
+        }
+      }
+    ];
+
+
+    const blogArticles = {
+      1: {
+        title: "Introduction to Value at Risk (VaR)",
+        category: "Risk Management",
+        date: "Jan 17, 2025",
+        readTime: "12 min read",
+        content: `
+          <div class="var-blog-header">
+            <span class="diff-badge diff-intermediate" style="margin-bottom: 1.5rem;">Intermediate • Portfolio & Risk Management</span>
+            <h2>Introduction to Value at Risk (VaR)</h2>
+            <div class="var-blog-meta">
+              <span>By Tsotne Kutalia</span>
+              <span>📅 Jan 17, 2025</span>
+              <span>⏱ 12 min read</span>
+            </div>
+          </div>
+
+          <div class="var-blog-content">
+            <p>Suppose you are an investor and you have a portfolio worth $1,000,000. While you are hoping your investment to grow, it is possible that in reality you incur a loss instead. How large can that loss be? What could be the approach to calculate the largest possible loss your portfolio may incur?</p>
+            
+            <p>Furthermore, suppose that you work as a risk manager at a financial institution (e.g. bank, mutual fund or pension fund) which accrues deposits from people and invests them. In order to protect the depositors from excessive risk taken by the financial institution, a regulator authority demands them to report the largest possible loss (i.e. the largest risk they take) once in a certain period of time. How would you compute and report that greatest potential loss?</p>
+
+            <p>There is a way to tackle these problems. As you might have guessed, the best solution would be to have a single, computationally simple and easy-to-understand number which would answer all of the questions posed above. <strong>Value at Risk</strong> or simply <strong>VaR</strong> is a statistical measure which is computed based on a prespecified confidence level (i.e. the desired probability level) and it is interpreted as a threshold amount of loss which may be surpassed by actual loss incurred by a small prespecified probability.</p>
+
+            <div style="background: #f8fafc; padding: 1.5rem; border-radius: 8px; margin: 2rem 0; border: 1px solid #e2e8f0;">
+              <h4 style="margin-top: 0; color: var(--color-primary); font-size: 1.1rem; display: flex; align-items: center; gap: 0.5rem;"><span>📝</span> Prerequisite Knowledge</h4>
+              <ul style="font-size: 0.95rem; color: #555; padding-left: 1.5rem; line-height: 1.6;">
+                <li>Understanding of <strong>Random Variables</strong>, <strong>Standard Deviation</strong>, and <strong>Normal Distribution</strong>.</li>
+                <li>How to calculate <strong>Portfolio Variance</strong>.</li>
+                <li>Basic <strong>Python for Trading</strong> (pandas, numpy, yfinance).</li>
+              </ul>
+            </div>
+
+            <div class="formula-box">P(L > VaR) ≤ 1 − c</div>
+
+            <div class="blog-image-wrap">
+              <img src="var_normal_dist.png" alt="Normal distribution with VaR at 95%">
+              <p class="blog-image-caption">Image 1: Normal distribution showing Value at Risk at 95% confidence level</p>
+            </div>
+
+            <p>Note that here loss is taken as a positive number. Sometimes it is done the opposite way around. Negative gain can also be regarded as a loss. VaR is usually computed and reported for a short period of time, most likely on a daily basis.</p>
+
+            <h3>Computation of Portfolio VaR</h3>
+            <p>Suppose you have a portfolio consisting of a certain number of assets and you have already computed the variance of the portfolio returns. Let us denote this quantity by σ<span class="sub">p</span><sup>2</sup>. Correspondingly, the standard deviation of a portfolio would also be computed and denoted by σ<span class="sub">p</span>.</p>
+
+            <p>Let <em>z</em> denote the value of a standard normal random variable corresponding to a certain confidence level <em>c</em> (let c = 0.95). For example, P(Z < z<span class="sub">0.95</span>) = 95%. In this case, z<span class="sub">0.95</span> = 1.645. Finally, the portfolio value is denoted by <em>W</em>. The simplest way to compute the VaR corresponding to <em>c</em> confidence level would be as follows:</p>
+
+            <div class="formula-box">VaR<span class="sub">p</span> = z × σ<span class="sub">p</span> × W</div>
+
+            <p>So, this quantity is measured in dollars and represents the largest amount that may be lost by <em>c</em> probability.</p>
+
+            <h4>Example Case Study</h4>
+            <p>Given one-year monthly data of AMZN, TSLA, and AAPL within the time interval of 11/30/2023-11/29/2024, we construct a portfolio allocating $400,000 into AMZN, $300,000 into TSLA, and $300,000 into AAPL. So, in total, the portfolio is initially worth <strong>W = 1,000,000</strong>. We can define the weights vector as <strong>w = [0.4, 0.3, 0.3]<sup>T</sup></strong>.</p>
+
+            <p>Then the returns of a given asset for a period of time <em>t</em> are computed by the formula:</p>
+            <div class="formula-box" style="font-size: 1.2rem;">R<sub>t</sub> = (P<sub>t</sub> - P<sub>t-1</sub>) / P<sub>t-1</sub></div>
+
+            <p>As long as we have the returns for each asset, the portfolio return for a fixed period of time is computed by:</p>
+            <div class="formula-box" style="font-size: 1.2rem;">R<sub>p</sub> = Σ w<sub>i</sub> R<sub>i</sub></div>
+
+            <div class="blog-image-wrap">
+              <img src="portfolio_metrics.png" alt="Portfolio metrics visualization">
+              <p class="blog-image-caption">Image 2: Stylized Portfolio & Risk Metrics Visualization</p>
+            </div>
+
+            <p>After computing the returns and standard deviation (σ<span class="sub">p</span> ≈ 0.2739), we compute the portfolio VaR:</p>
+
+            <div class="formula-box">VaR<span class="sub">p</span> = 1.645 × 0.2739 × 1,000,000 = <strong>$450,597.66</strong></div>
+
+            <p>We interpret this quantity as the largest possible loss (by 95% confidence level) that can be incurred by the given portfolio. In other words, there is only 5% probability that the actual loss incurred will be larger than this amount.</p>
+
+            <h3>Technical Implementation (Python)</h3>
+            <div class="code-snippet">
+              <span class="code-keyword">import</span> numpy <span class="code-keyword">as</span> np<br>
+              <span class="code-keyword">import</span> pandas <span class="code-keyword">as</span> pd<br>
+              <span class="code-keyword">import</span> yfinance <span class="code-keyword">as</span> yf<br>
+              <span class="code-keyword">from</span> scipy.stats <span class="code-keyword">import</span> norm<br><br>
+              <span class="code-comment"># Extract and compute returns</span><br>
+              df[<span class="code-string">'Rp'</span>] = (df[[<span class="code-string">'R1'</span>, <span class="code-string">'R2'</span>, <span class="code-string">'R3'</span>]] * w).sum(axis=1)<br><br>
+              <span class="code-comment"># Compute portfolio variance and standard deviation</span><br>
+              variance_p = df[<span class="code-string">'Rp'</span>].var() * <span class="code-func">252</span><br>
+              sigma_p = np.<span class="code-func">sqrt</span>(variance_p)<br><br>
+              <span class="code-comment"># Define initial portfolio value and confidence level</span><br>
+              W = <span class="code-func">1000000</span><br>
+              z = norm.<span class="code-func">ppf</span>(<span class="code-func">0.95</span>)<br><br>
+              <span class="code-comment"># Compute and report portfolio VaR</span><br>
+              VaR_p = sigma_p * z * W<br>
+              <span class="code-func">print</span>(<span class="code-string">'Portfolio VaR: \${:.2f}'</span>.<span class="code-func">format</span>(VaR_p))
+            </div>
+
+            <h3>Pros and Cons of using VaR</h3>
+            <div class="pros-cons-grid">
+              <div class="pros-cons-card pros-card">
+                <h4><span>✅</span> Pros</h4>
+                <ul class="pros-cons-list">
+                  <li><strong>Simplicity:</strong> Provides a single, intuitive number representing worst expected loss.</li>
+                  <li><strong>Standardised:</strong> Allows comparison across different portfolios and asset classes.</li>
+                  <li><strong>Regulatory Acceptance:</strong> Required by regulators (Basel II/III) for capital adequacy.</li>
+                  <li><strong>Risk Allocation:</strong> Useful for setting limits and monitoring exposures effectively.</li>
+                </ul>
+              </div>
+              <div class="pros-cons-card cons-card">
+                <h4><span>❌</span> Cons</h4>
+                <ul class="pros-cons-list">
+                  <li><strong>Tail Blindness:</strong> No information about losses beyond the threshold ("tail risk").</li>
+                  <li><strong>Normalcy Assumption:</strong> Assumes normal distribution, failing during extreme stress.</li>
+                  <li><strong>Liquidity Risk:</strong> Does not account for assets being hard to sell quickly.</li>
+                  <li><strong>Historical Bias:</strong> Relies on past data which may not predict future black swans.</li>
+                </ul>
+              </div>
+            </div>
+
+            <h3>Conclusion</h3>
+            <p>VaR is an essential benchmark for managing financial risk. While it provides a convenient and widely accepted measure, it should ideally be used alongside other risk measures, such as <strong>Expected Shortfall (ES)</strong> and <strong>stress testing</strong>, to gain a more comprehensive view of portfolio risk.</p>
+
+            <div style="margin-top: 2rem; border-top: 1px solid #f1f5f9; padding-top: 1rem;">
+              <p style="font-weight: 600; margin-bottom: 0.5rem; color: #444;">Continue Learning</p>
+              <ul style="font-size: 0.9rem; color: #555; padding-left: 1.25rem; line-height: 1.6;">
+                <li>Learn how to use Excel & Python to calculate various kinds of VaR.</li>
+                <li>Compare VaR with Expected Shortfall to improve your risk management skills.</li>
+                <li>Explore different VaR calculation methods (Historical, Parametric, Monte Carlo).</li>
+                <li>Discover how to optimize portfolios after measuring risk statistics.</li>
+              </ul>
+            </div>
+
+            <div style="margin-top: 2rem; font-size: 0.85rem; color: #64748b; border-top: 1px solid #f1f5f9; padding-top: 1rem;">
+              <p style="font-weight: 600; margin-bottom: 0.5rem; color: #444;">Bibliography</p>
+              <ul style="list-style: none; padding: 0;">
+                <li>[1] Hull, J. C. (2018). <em>Options, Futures, and Other Derivatives</em>. Pearson.</li>
+                <li>[2] Jorion, P. (2007). <em>Value at Risk: The New Benchmark for Managing Financial Risk</em>. McGraw-Hill.</li>
+              </ul>
+            </div>
+
+            <div style="margin-top: 4rem; border-top: 1px solid #e2e8f0; padding-top: 2rem;">
+              <h3 style="font-size: 1.5rem; margin-bottom: 2rem;">Related Articles</h3>
+              <div class="grid-2-new" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem;">
+                <div style="background: #f8fafc; padding: 1.25rem; border-radius: 8px; border: 1px solid #e2e8f0; cursor: pointer; transition: all 0.2s ease;" onclick="openArticleModal(2); return false;">
+                  <h5 style="margin: 0; color: var(--color-primary); font-size: 1rem;">Risk Management in Trading: A Complete Guide</h5>
+                  <p style="margin: 0.5rem 0 0; font-size: 0.85rem; color: #64748b;">Discover essential techniques to protect capital...</p>
+                </div>
+                <div style="background: #f8fafc; padding: 1.25rem; border-radius: 8px; border: 1px solid #e2e8f0; cursor: pointer; transition: all 0.2s ease;" onclick="closeArticleModal(); scrollToSection('algorithms');">
+                  <h5 style="margin: 0; color: var(--color-primary); font-size: 1rem;">Explore our Algorithm Suite</h5>
+                  <p style="margin: 0.5rem 0 0; font-size: 0.85rem; color: #64748b;">View high-performance quantitative strategies.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      2: {
+        title: "Risk Management in Trading: A Complete Guide",
+        category: "Risk Management",
+        date: "Jan 17, 2025",
+        readTime: "8 min read",
+        content: `
+          <div class="var-blog-header">
+            <span class="diff-badge diff-beginner" style="margin-bottom: 1.5rem;">Beginner • Risk Management</span>
+            <h2>Risk Management in Trading: A Complete Guide</h2>
+            <div class="var-blog-meta">
+              <span>By MegaServe Research</span>
+              <span>📅 Jan 17, 2025</span>
+              <span>⏱ 8 min read</span>
+            </div>
+          </div>
+
+          <div class="var-blog-content">
+            <p>Financial markets move fast, and uncertainty is part of the game. Prices react to economic events, geopolitical tensions, policies, market sentiment, and even natural disasters. For traders and investors, managing this uncertainty is essential. <strong>Risk management</strong> focuses on reducing potential losses while maximizing returns so your trading journey stays sustainable over time.</p>
+            
+            <p>Good risk management involves identifying risks, evaluating them, and applying techniques to control exposure. Traders use tools such as diversification, position sizing, hedging, and stop-loss levels to prevent a single bad trade from wiping out their capital.</p>
+
+            <div style="background: #f8fafc; padding: 1.5rem; border-radius: 8px; margin: 2rem 0; border: 1px solid #e2e8f0;">
+              <h4 style="margin-top: 0; color: var(--color-primary); font-size: 1.1rem;">Objective</h4>
+              <p style="margin-bottom: 0; font-size: 0.95rem;">Understand the core principles of risk management and learn actionable techniques to protect your trading capital.</p>
+            </div>
+
+            <h3>What is Risk Management in Trading?</h3>
+            <p>Before entering a position, traders must think beyond “Will this go up or down?”. They must consider:</p>
+            <ul>
+              <li>What if the trend reverses?</li>
+              <li>How far can the price go against me?</li>
+              <li>How much of my capital am I willing to risk?</li>
+            </ul>
+            <p>Risk management helps answer these questions and prepares the trader for both expected and unexpected market events.</p>
+
+            <h3>Case Studies: Why Risk Management Matters</h3>
+            <p>Real market events highlight how neglecting risk results in major losses:</p>
+            <ul>
+              <li><strong>2008 Financial Crisis:</strong> Lehman Brothers collapsed after excessive leverage and inadequate risk controls.</li>
+              <li><strong>2010 Flash Crash:</strong> US stock indices suddenly fell ~10% within minutes. Traders without risk protection faced severe losses.</li>
+              <li><strong>COVID-19 Crash (2020):</strong> Global markets plummeted as uncertainty spiked. Traders with hedging or cash buffers survived far better.</li>
+            </ul>
+
+            <h3>Key Risk Management Techniques</h3>
+            <div class="blog-image-wrap">
+              <img src="risk_techniques.png" alt="Key Risk Management Techniques Diagram">
+            </div>
+            
+            <h4>1. Diversification</h4>
+            <p>Spreading investments across different sectors or asset classes reduces dependency on a single market. For example, during periods when the automotive sector weakens, technology stocks may still perform well.</p>
+
+            <h4>2. Portfolio Optimization</h4>
+            <p>Portfolio optimization aims to achieve the best return for a given level of risk. Models such as Harry Markowitz’s Modern Portfolio Theory help determine optimal distribution across assets.</p>
+
+            <h4>3. Position Sizing</h4>
+            <p>Position sizing ensures that no single trade has the power to destroy the account. Instead of going “all-in,” traders risk only a small percentage per trade (commonly 1-2%).</p>
+
+            <h4>4. Hedging</h4>
+            <p>Hedging reduces the impact of adverse price movements by taking offsetting positions. Common instruments include Futures, Options, Swaps, and Insurance products.</p>
+
+            <h4>5. Stop-Loss Orders</h4>
+            <p>Stop-loss levels automatically exit a position when price moves beyond acceptable loss threshold. This helps prevent emotional decisions and uncontrolled drawdowns.</p>
+
+            <div class="blog-image-wrap">
+              <img src="risk_workflow.png" alt="Stop-Loss and Take-Profit Workflow Flowchart">
+            </div>
+
+            <h3>Identifying & Evaluating Trading Risks</h3>
+            <p>Proper risk management starts with risk identification, such as:</p>
+            <ul>
+              <li><strong>Economic risks:</strong> Inflation, interest rate changes, recession.</li>
+              <li><strong>Political risks:</strong> Wars, elections, policy shifts.</li>
+              <li><strong>Market structure risks:</strong> Liquidity, volatility spikes.</li>
+              <li><strong>Emotional risks:</strong> Overconfidence, revenge trading.</li>
+            </ul>
+            <p>Evaluation tools such as <strong>beta</strong> help measure volatility relative to the broader market:</p>
+            <ul>
+              <li><strong>Beta > 1:</strong> more volatile than the market</li>
+              <li><strong>Beta < 1:</strong> more stable than the market</li>
+            </ul>
+
+            <h3>Avoiding Common Trading Risks</h3>
+            <div class="blog-image-wrap">
+              <img src="risk_avoid.png" alt="How to Avoid Common Trading Risk Infographic">
+            </div>
+            <ul>
+              <li>✔ <strong>Educate yourself</strong> about trading and market mechanics.</li>
+              <li>✔ <strong>Have a trading plan</strong> (entry, exit, position size).</li>
+              <li>✔ <strong>Avoid emotional trading</strong>, revenge trades, or chasing losses.</li>
+              <li>✔ <strong>Don’t overtrade</strong>, as commissions and noise increase risk.</li>
+              <li>✔ <strong>Know your risk tolerance</strong>.</li>
+            </ul>
+
+            <h3>Evolution of Risk Management</h3>
+            <table class="algo-table">
+              <thead>
+                <tr style="background: #f1f5f9;">
+                  <th>Era</th>
+                  <th>Characteristics</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Pre-1990s</td>
+                  <td>Basic rules, intuition-driven trading</td>
+                </tr>
+                <tr>
+                  <td>1990s-2000s</td>
+                  <td>Quant models, VaR, technology adoption</td>
+                </tr>
+                <tr>
+                  <td>2000s-Today</td>
+                  <td>AI systems, stress testing, automation</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <h3>Conclusion</h3>
+            <p>Trading without risk management is speculation. Sustainable traders protect capital first and seek profits second. By applying techniques such as diversification, position sizing, stop-losses, and hedging, traders can minimize losses and preserve emotional stability.</p>
+
+            <div style="margin-top: 4rem; border-top: 1px solid #e2e8f0; padding-top: 2rem;">
+              <h3 style="font-size: 1.5rem; margin-bottom: 2rem;">Related Articles</h3>
+              <div class="grid-2-new" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem;">
+                <div style="background: #f8fafc; padding: 1.25rem; border-radius: 8px; border: 1px solid #e2e8f0; cursor: pointer; transition: all 0.2s ease;" onclick="openArticleModal(1); return false;">
+                  <h5 style="margin: 0; color: var(--color-primary); font-size: 1rem;">Introduction to Value at Risk (VaR)</h5>
+                  <p style="margin: 0.5rem 0 0; font-size: 0.85rem; color: #64748b;">A deep dive into the industry-standard risk metric.</p>
+                </div>
+                <div style="background: #f8fafc; padding: 1.25rem; border-radius: 8px; border: 1px solid #e2e8f0; cursor: pointer; transition: all 0.2s ease;" onclick="closeArticleModal(); scrollToSection('algorithms');">
+                  <h5 style="margin: 0; color: var(--color-primary); font-size: 1rem;">Explore our Algorithm Suite</h5>
+                  <p style="margin: 0.5rem 0 0; font-size: 0.85rem; color: #64748b;">View high-performance quantitative strategies.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        `
+      }
+    };
+    function initAlgorithms() {
+      const algoList = document.getElementById('algoList');
+      const algoAccordion = document.getElementById('algoAccordion');
+      const isDesktop = window.innerWidth >= 992;
+
+      // Populate Desktop List
+      algoData.forEach((algo, index) => {
+        const item = document.createElement('div');
+        item.className = 'algo-item' + (isDesktop && index === 0 ? ' active' : '');
+        item.innerHTML = `
+          <h4 style="font-size: 1.1rem; margin-bottom: 0.25rem;">${algo.title}</h4>
+          <p style="font-size: 0.875rem; opacity: 0.8;">${algo.subtitle}</p>
+        `;
+        item.onclick = () => selectAlgo(index);
+        algoList.appendChild(item);
+
+        // Populate Mobile Accordion
+        const accordionItem = document.createElement('div');
+        accordionItem.className = 'accordion-item';
+        accordionItem.innerHTML = `
+          <div class="accordion-header" onclick="toggleAlgo(this)">
+            <div>
+              <h4 style="font-size: 1.1rem; margin-bottom: 0.25rem;">${algo.title}</h4>
+              <p style="font-size: 0.875rem; opacity: 0.9;">${algo.subtitle}</p>
+            </div>
+            <div class="accordion-icon">▼</div>
+          </div>
+          <div class="accordion-content">
+            ${generateAlgoContent(algo)}
+          </div>
+        `;
+        algoAccordion.appendChild(accordionItem);
+      });
+
+      // Show first algo by default ONLY on desktop
+      if (isDesktop) {
+        selectAlgo(0);
+      }
+    }
+
+    function generateAlgoContent(algo, removeButton = false) {
+      let featuresHTML = algo.features.map(f => `<li>• ${f}</li>`).join('');
+      let statsHTML = Object.entries(algo.stats).map(([key, value]) =>
+        `<tr><td>${key}:</td><td style="font-weight:600;">${value}</td></tr>`
+      ).join('');
+
+      return `
+        <p style="margin-bottom:1rem; line-height:1.7;"><strong>Strategy:</strong> ${algo.description}</p>
+        
+        <h4 style="font-weight:700; margin-bottom:0.75rem;">Key Features:</h4>
+        <ul style="list-style:none; padding:0; margin-bottom:1.5rem; line-height:1.8;">
+          ${featuresHTML}
+        </ul>
+
+        <h4 style="font-weight:700; margin-bottom:0.75rem;">Performance Metrics:</h4>
+        <table class="algo-table">${statsHTML}</table>
+
+        <div style="
+          background: rgba(231, 76, 60, 0.08);
+          border-left: 4px solid #e74c3c;
+          padding: 0.75rem 1rem;
+          margin-top: 1.5rem;
+          border-radius: 6px;
+          font-size: 0.92rem;
+          line-height: 1.5;
+          color: #c0392b;
+        ">
+          ⚠ <strong>Options trading involves substantial risk & historical returns do not guarantee future returns.</strong> 
+        </div>
+
+        ${removeButton ? '' : `
+          <div style="margin-top:1.5rem; display:flex; justify-content:flex-end;">
+            <button class="btn btn-primary algo-subscribe-btn" data-algo="${algo.title}">
+              Subscribe to ${algo.title}
+            </button>
+          </div>
+        `}
+      `;
+    }
+
+    function selectAlgo(index) {
+      const items = document.querySelectorAll('.algo-item');
+      items.forEach((item, i) => {
+        item.classList.toggle('active', i === index);
+      });
+
+      const detail = document.getElementById('algoDetail');
+      const algo = algoData[index];
+
+      detail.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+          <h3 style="font-size:2rem; color:var(--color-secondary); margin:0;">${algo.title}</h3>
+          <button class="btn btn-primary algo-subscribe-btn" data-algo="${algo.title}">
+            Subscribe to ${algo.title}
+          </button>
+        </div>
+
+      <p style="font-size:1.125rem; color:var(--color-muted-foreground); margin-bottom:1.5rem;">
+        ${algo.subtitle}
+      </p>
+
+        ${generateAlgoContent(algo, true)}
+      `;
+
+      detail.classList.add('active');
+    }
+
+    function toggleAlgo(header) {
+      const content = header.nextElementSibling;
+      const isActive = header.classList.contains('active');
+
+      document.querySelectorAll('#algoAccordion .accordion-header').forEach(h => {
+        h.classList.remove('active');
+        h.nextElementSibling.classList.remove('active');
+      });
+
+      if (!isActive) {
+        header.classList.add('active');
+        content.classList.add('active');
+      }
+    }
+
+    // Mobile Menu Toggle
+    function toggleMobileMenu() {
+      const hamburger = document.getElementById('hamburger');
+      const mobileMenu = document.getElementById('mobileMenu');
+      hamburger.classList.toggle('active');
+      mobileMenu.classList.toggle('active');
+    }
+
+    // Smooth Scroll
+    function scrollToSection(id) {
+      const element = document.getElementById(id);
+      if (element) {
+        const headerHeight = document.querySelector('.header').offsetHeight;
+        const elementPosition = element.getBoundingClientRect().top + window.pageYOffset;
+        const offsetPosition = elementPosition - headerHeight;
+
+        window.scrollTo({
+          top: offsetPosition,
+          behavior: 'smooth'
+        });
+
+        document.getElementById('hamburger').classList.remove('active');
+        document.getElementById('mobileMenu').classList.remove('active');
+      }
+    }
+
+    // Toggle Founder Contact
+    function toggleContact(button) {
+      const contactInfo = button.nextElementSibling;
+      const isActive = contactInfo.classList.contains('active');
+
+      document.querySelectorAll('.contact-info').forEach(info => {
+        info.classList.remove('active');
+      });
+
+      document.querySelectorAll('.founder-contact button').forEach(btn => {
+        btn.textContent = 'Show Contact';
+      });
+
+      if (!isActive) {
+        contactInfo.classList.add('active');
+        button.textContent = 'Hide Contact';
+      }
+    }
+
+    // Toggle FAQ
+    function toggleFAQ(header) {
+      const content = header.nextElementSibling;
+      const isActive = header.classList.contains('active');
+
+      document.querySelectorAll('.faq-container .accordion-header').forEach(h => {
+        h.classList.remove('active');
+        h.nextElementSibling.classList.remove('active');
+      });
+
+      if (!isActive) {
+        header.classList.add('active');
+        content.classList.add('active');
+      }
+    }
+
+    // Contact Form Submit with Google Apps Script Integration
+    function handleContactSubmit(e) {
+      e.preventDefault();
+
+      const form = document.getElementById('contactForm');
+      const submitBtn = document.getElementById('contactSubmitBtn');
+      const originalBtnText = submitBtn.textContent;
+
+      // Disable button and show loading state
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending...';
+      submitBtn.style.opacity = '0.7';
+      submitBtn.style.cursor = 'not-allowed';
+
+      // Get form values manually to ensure we get actual values, not labels
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      const phone = document.getElementById('phone').value;
+      const message = document.getElementById('message').value;
+
+      // Validation
+      if (!name || !email || !message) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalBtnText;
+        submitBtn.style.opacity = '1';
+        submitBtn.style.cursor = 'pointer';
+
+        const toast = document.getElementById('toast');
+        document.getElementById('toastTitle').textContent = 'Validation Error';
+        document.getElementById('toastDescription').textContent = 'Please fill in all required fields.';
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 3000);
+        return;
+      }
+
+      // --- OPTIMISTIC UI UPDATE ---
+      // Assume success immediately to make it feel fast for the user
+
+      // 1. Show success toast immediately
+      const toast = document.getElementById('toast');
+      document.getElementById('toastTitle').textContent = 'Message Sent!';
+      document.getElementById('toastDescription').textContent = "Thank you! We'll get back to you within 24 hours.";
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 4000);
+
+      // 2. Reset the form and button immediately
+      form.reset();
+      submitBtn.disabled = false;
+      submitBtn.textContent = originalBtnText;
+      submitBtn.style.opacity = '1';
+      submitBtn.style.cursor = 'pointer';
+
+      // 3. Log data for debugging
+      console.log('=== FORM SUBMISSION (Background) ===');
+      console.log('Name:', name);
+      console.log('Email:', email);
+      console.log('Phone:', phone);
+      console.log('Message:', message);
+
+      // 4. Send data in background
+      const formData = new FormData();
+      formData.append('name', name);
+      formData.append('email', email);
+      formData.append('phone', phone);
+      formData.append('message', message);
+
+      const scriptURL = 'https://script.google.com/macros/s/AKfycbzp5YVh4XhfOuMlfuHFtSXaZiCQJSZZ6krKeJQfJFuxowk5ww5sOyRhUV4XomiOLi6L1A/exec';
+
+      fetch(scriptURL, {
+        method: 'POST',
+        mode: 'no-cors',
+        body: formData
+      })
+        .then(() => console.log('Background fetch sent successfully'))
+        .catch(error => console.error('Background fetch error:', error));
+    }
+
+    // Subscribe Modal Logic
+    function openSubscribeModal(algoName) {
+      const modal = document.getElementById('subscribeModal');
+      const nameSpan = document.getElementById('subscribeAlgoName');
+      const emailInput = document.getElementById('subscribeEmail');
+      nameSpan.textContent = algoName;
+      modal.classList.add('active');
+      setTimeout(() => emailInput && emailInput.focus(), 50);
+    }
+
+    function closeSubscribeModal() {
+      const modal = document.getElementById('subscribeModal');
+      modal.classList.remove('active');
+    }
+
+    function handleSubscribe(e) {
+      e.preventDefault();
+
+      const form = e.target;
+      const email = document.getElementById('subscribeEmail').value.trim();
+      const algoName = document.getElementById('subscribeAlgoName').textContent;
+
+      if (!email) return;
+
+      // --- OPTIMISTIC UI UPDATE ---
+      // Close modal and show success immediately
+      closeSubscribeModal();
+      form.reset();
+
+      const toast = document.getElementById('toast');
+      document.getElementById('toastTitle').textContent = 'Subscribed!';
+      document.getElementById('toastDescription').textContent = 'Thank you. We will contact you shortly about ' + algoName + '.';
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 4000);
+
+      // Log & Send in Background
+      console.log('=== SUBSCRIPTION (Background) ===');
+
+      const formData = new FormData();
+      formData.append('formType', 'subscribe');
+      formData.append('email', email);
+      formData.append('algoName', algoName);
+
+      const scriptURL = 'https://script.google.com/macros/s/AKfycbzp5YVh4XhfOuMlfuHFtSXaZiCQJSZZ6krKeJQfJFuxowk5ww5sOyRhUV4XomiOLi6L1A/exec';
+
+      fetch(scriptURL, {
+        method: 'POST',
+        mode: 'no-cors',
+        body: formData
+      })
+        .then(() => console.log('Background subscription sent'))
+        .catch(err => console.error('Background subscription error:', err));
+    }
+
+    // Event delegation for Subscribe buttons (desktop + mobile)
+    document.addEventListener('click', function (e) {
+      const btn = e.target.closest('.algo-subscribe-btn');
+      if (btn) {
+        const algoName = btn.getAttribute('data-algo') || 'this strategy';
+        openSubscribeModal(algoName);
+      }
+    });
+
+    // Close modal when clicking outside the card (Subscribe)
+    document.getElementById('subscribeModal').addEventListener('click', function (e) {
+      if (e.target === this) {
+        closeSubscribeModal();
+      }
+    });
+
+    // Initialize on load
+    document.addEventListener('DOMContentLoaded', function () {
+      initAlgorithms();
+    });
+
+    // Close mobile menu when clicking outside
+    document.addEventListener('click', function (e) {
+      const hamburger = document.getElementById('hamburger');
+      const mobileMenu = document.getElementById('mobileMenu');
+      const nav = document.querySelector('.nav');
+
+      if (!nav.contains(e.target) && mobileMenu.classList.contains('active')) {
+        hamburger.classList.remove('active');
+        mobileMenu.classList.remove('active');
+      }
+    });
+
+
+    // ==================== MODAL SCROLL + REVIEW/TERMS ====================
+    // BLOG ARTICLE NAVIGATION - Always use dedicated pages
+    function openBlogArticle(id, pageUrl) {
+      // Navigate to dedicated page for all devices (mobile and desktop)
+      window.location.href = pageUrl;
+    }
+
+    // BLOG ARTICLE MODAL
+    function openArticleModal(id) {
+
+      const article = blogArticles[id];
+      if (!article) return;
+
+      const content = document.getElementById('articleContent');
+      content.innerHTML = article.content;
+      content.scrollTop = 0; // Ensure we start at the top
+
+      scrollPosition = window.pageYOffset;
+      document.getElementById('articleModal').classList.add('active');
+      document.body.classList.add('modal-open');
+    }
+
+    function closeArticleModal() {
+      document.getElementById('articleModal').classList.remove('active');
+      document.body.classList.remove('modal-open');
+      window.scrollTo(0, scrollPosition);
+    }
+
+    document.getElementById('articleModal').addEventListener('click', e => {
+      if (e.target === document.getElementById('articleModal')) closeArticleModal();
+    });
+
+    let scrollPosition = 0; // Stores where user was before opening modal
+
+
+    // TERMS MODAL
+    function openTermsModal() {
+      scrollPosition = window.pageYOffset;
+      document.getElementById('termsModal').classList.add('active');
+      document.body.classList.add('modal-open');
+    }
+
+    function closeTermsModal() {
+      document.getElementById('termsModal').classList.remove('active');
+      document.body.classList.remove('modal-open');
+      window.scrollTo(0, scrollPosition);
+    }
+
+    document.getElementById('termsModal').addEventListener('click', e => {
+      if (e.target === document.getElementById('termsModal')) closeTermsModal();
+    });
+
+    function toggleContact(btn) {
+      const info = btn.nextElementSibling;
+      const open = info.style.display === 'block';
+      info.style.display = open ? 'none' : 'block';
+      btn.innerText = open ? 'Show Contact' : 'Hide Contact';
+    }
+
+    // FOOTER REVEAL
+    const footerObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('reveal');
+          footerObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const footer = document.querySelector('.footer');
+      if (footer) footerObserver.observe(footer);
+    });
+  </script>
+</body>
+
+</html>
